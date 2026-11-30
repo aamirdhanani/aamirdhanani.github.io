@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-29T23:24:35.859Z",
+  "lastUpdated": "2026-11-30T04:41:42.621Z",
   "source": "garmin",
   "athlete": {
     "firstname": "Aamir",
@@ -102,11 +102,6 @@
   "weeklyTotalDistance": "0.00",
   "weeklyCount": 0,
   "heatmap": [
-    {
-      "date": "2025-11-30",
-      "count": 0,
-      "intensity": 0
-    },
     {
       "date": "2025-12-01",
       "count": 1,
@@ -1924,6 +1919,11 @@
     },
     {
       "date": "2026-11-29",
+      "count": 0,
+      "intensity": 0
+    },
+    {
+      "date": "2026-11-30",
       "count": 0,
       "intensity": 0
     }

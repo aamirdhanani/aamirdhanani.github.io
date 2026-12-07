@@ -1,0 +1,46 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import Pic from '../../../components/Pic.astro';
+import { series } from '../../../data/site';
+import { seriesPhotos } from '../../../lib/media';
+const total = series.reduce((a, s) => a + seriesPhotos(s.dir).length, 0);
+---
+<Base title="Photography" theme="dark" label="Photography"
+  description="Six photo series by Aamir Dhanani: automotive, the Mexico City Formula 1 Grand Prix, city streets, nature, still life and food.">
+  <PageHead title="Photography" crumb={{ label: 'Work', href: '/portfolio/' }}
+    intro="Five cameras, one habit. These are the frames I kept.">
+    <p slot="meta" class="mono">{total} frames<br />{series.length} series</p>
+  </PageHead>
+  <section class="wrap section--tight">
+    <ul class="sheet">
+      {series.map((s, i) => (
+        <li class:list={['sheet__item', `sheet__item--${i}`]}>
+          <a href={`/portfolio/photography/${encodeURIComponent(s.path)}/`} data-label={s.name}>
+            <Pic k={`photography/${s.dir}/${s.cover}`} alt={`Cover of the ${s.name} series`} ratio={i % 3 === 0 ? '4/3' : '4/5'} frame priority={i < 2} sizes="(max-width: 860px) 100vw, 45vw" />
+            <span class="sheet__cap ruled">
+              <span class="h-m">{s.name}</span>
+              <span class="mono muted">{seriesPhotos(s.dir).length} frames</span>
+              <span class="arw" aria-hidden="true">→</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .sheet { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: calc(var(--u) * 5) var(--gutter); }
+  .sheet__item--0 { grid-column: 1 / span 7; }
+  .sheet__item--1 { grid-column: 9 / span 4; margin-top: calc(var(--u) * 12); }
+  .sheet__item--2 { grid-column: 2 / span 4; }
+  .sheet__item--3 { grid-column: 7 / span 6; margin-top: calc(var(--u) * 8); }
+  .sheet__item--4 { grid-column: 1 / span 4; }
+  .sheet__item--5 { grid-column: 6 / span 4; margin-top: calc(var(--u) * 6); }
+  .sheet__cap { display: grid; grid-template-columns: 1fr auto auto; gap: 1rem; align-items: baseline; padding-top: 0.8rem; border-top: 1px solid var(--c-line); margin-top: 0.8rem; }
+  @media (max-width: 860px) {
+    .sheet { grid-template-columns: 1fr; }
+    .sheet__item--0, .sheet__item--1, .sheet__item--2, .sheet__item--3, .sheet__item--4, .sheet__item--5 { grid-column: 1; margin-top: 0; }
+  }
+</style>

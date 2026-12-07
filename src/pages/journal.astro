@@ -1,0 +1,31 @@
+---
+// Unlisted, as on the previous site (not in the nav or the sitemap).
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import journal from '../data/journal.json';
+import { clean } from '../lib/media';
+const tags = ['tip', 'fact', 'interesting'];
+---
+<Base title="Journal" label="Journal" noindex description="A collection of thoughts, quotes and ideas Aamir Dhanani has picked up.">
+  <PageHead title="Journal" intro="Thoughts, quotes and ideas worth keeping." />
+  <section class="wrap section--tight">
+    {tags.map((t) => (
+      <div class="tag">
+        <h2 class="label">{t === 'interesting' ? 'Interesting' : t === 'tip' ? 'Tips' : 'Facts'}</h2>
+        <ul class="entries">
+          {journal.entries.filter((e) => e.tag === t).map((e) => (
+            <li class="h-m">{clean(e.text)}{e.author && <span class="muted"> ({e.author})</span>}</li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+</Base>
+
+<style>
+  .tag { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); border-top: 2px solid var(--c-fg); padding-top: 1rem; margin-bottom: calc(var(--u) * 6); }
+  .tag h2 { grid-column: 1 / span 3; }
+  .entries { grid-column: 5 / -1; list-style: none; padding: 0; display: grid; gap: calc(var(--u) * 2.5); }
+  .entries li { max-width: 40ch; font-weight: 500; }
+  @media (max-width: 860px) { .tag h2, .entries { grid-column: 1 / -1; } .tag h2 { margin-bottom: 1rem; } }
+</style>

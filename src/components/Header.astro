@@ -1,0 +1,33 @@
+---
+import { nav, site } from '../data/site';
+const path = Astro.url.pathname;
+const current = (href: string) => (href === '/portfolio/' ? path.startsWith('/portfolio/') : path.startsWith(href));
+---
+<div class="head-bg" aria-hidden="true"></div>
+<header class="site-head">
+  <a class="site-head__name" href="/" aria-label={`${site.name}, home`}>
+    <span class="site-head__dot" aria-hidden="true"></span><span class="trace">{site.name}</span>
+  </a>
+  <nav class="site-head__nav" aria-label="Main">
+    <ul>
+      {nav.map((l) => (
+        <li><a class="trace" href={l.href} aria-current={current(l.href) ? 'page' : undefined}>{l.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>Menu</button>
+</header>
+<div class="menu" id="menu" hidden data-menu role="dialog" aria-modal="true" aria-label="Menu">
+  <nav aria-label="Main">
+    <ul>
+      <li><a class="menu__link" href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a></li>
+      {nav.map((l) => (
+        <li><a class="menu__link" href={l.href} aria-current={current(l.href) ? 'page' : undefined}>{l.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+  <div class="menu__foot">
+    <a class="trace" href={`mailto:${site.email}`}>{site.email}</a>
+    <span>{site.location}</span>
+  </div>
+</div>

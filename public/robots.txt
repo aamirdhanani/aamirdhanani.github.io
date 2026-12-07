@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /msca/
+Sitemap: https://aamirdhanani.com/sitemap-index.xml

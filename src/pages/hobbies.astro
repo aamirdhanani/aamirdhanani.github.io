@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Pic from '../components/Pic.astro';
+import { hobbies } from '../data/site';
+const alts: Record<string, string> = {
+  'Photography': 'Aamir at a café table, adjusting a camera',
+  'Sim racing': 'A sim racing cockpit facing a wraparound screen showing the Spa-Francorchamps circuit',
+  '3D printing': 'A 3D printer finishing a white part on its build plate',
+  'Flying planes': 'Aamir standing beside a small single-engine Cessna on the apron',
+  'Leatherwork': 'A yellow cardholder in progress, stitched along the edge, with leather tools behind it',
+  'Driving (in real life)': 'Aamir in the driver’s seat of a car with a red leather interior',
+  'Skiing': 'Aamir crouched on skis in falling snow, poles raised',
+  'Drone flying': 'A drone opened up on a desk for repair, arms folded out, screwdriver beside it',
+  'Camping': 'Aamir sitting by a campfire at dusk with a tent behind',
+  'Watching Formula 1': 'Aamir in a grandstand at a Formula 1 race, with the stadium crowd behind',
+  'Watching the NBA': 'A Toronto Raptors game from the upper seats, the scoreboard lit over the court',
+  'Music': 'Aamir in a suit, DJing behind a turntable under red light',
+  'Food': 'A homemade margherita pizza with fresh basil',
+};
+---
+<Base title="Hobbies" label="Hobbies"
+  description="What Aamir Dhanani does off the clock: photography, running, sim racing, 3D printing, flying planes, leatherwork, skiing, camping and more.">
+  <PageHead title="Off the clock" intro={`${hobbies.length} things I do when I’m not working. Some of them I’m even good at.`} />
+  <section class="wrap section--tight">
+    <ol class="hobs">
+      {hobbies.filter((x) => x.image).map((h, i) => (
+        <li class:list={['hob', 'hob--img', { 'hob--wide': [3, 8, 11].includes(i) }]}>
+          <span class="hob__n mono">{String(i + 1).padStart(2, '0')}</span>
+          <h2 class="hob__t h-l">{h.title}</h2>
+          <p class="hob__x">{h.text}</p>
+          <div class="hob__m"><Pic k={h.image!} alt={alts[h.title] ?? h.title} ratio={[3, 8, 11].includes(i) ? '3/2' : '1/1'} sizes="(max-width: 860px) 40vw, 22rem" /></div>
+        </li>
+      ))}
+    </ol>
+    <h2 class="also__h label">And also</h2>
+    <ul class="also">
+      {hobbies.filter((x) => !x.image).map((h) => (
+        <li><h3 class="h-m">{h.title}</h3><p class="muted">{h.text}</p></li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .hobs { list-style: none; padding: 0; border-top: 2px solid var(--c-fg); }
+  .hob { display: grid; grid-template-columns: 3.5rem minmax(0, 4fr) minmax(0, 5fr) auto; column-gap: var(--gutter); align-items: start; padding-block: calc(var(--u) * 2.4); border-bottom: 1px solid var(--c-line); }
+  .hob__n { color: var(--c-muted); padding-top: 0.5rem; }
+  .hob__x { max-width: 50ch; padding-top: 0.25rem; }
+  .hob__m { grid-column: 4; width: 11rem; }
+  .hob--wide .hob__m { width: 22rem; }
+  .also__h { margin-top: calc(var(--u) * 8); padding-bottom: 0.8rem; border-bottom: 2px solid var(--c-fg); }
+  .also { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--u) * 3) var(--gutter); margin-top: calc(var(--u) * 2.5); }
+  .also li { display: grid; gap: 0.35rem; align-content: start; }
+  .also p { font-size: var(--t-s); max-width: 40ch; }
+  @media (max-width: 860px) {
+    .hob { grid-template-columns: 2.5rem minmax(0, 1fr) 6.5rem; row-gap: 0.6rem; }
+    .hob__x { grid-column: 2 / span 2; grid-row: 2; }
+    .hob__m { grid-column: 3; grid-row: 1; }
+    .hob__m, .hob--wide .hob__m { width: 6.5rem; }
+    .also { grid-template-columns: 1fr; }
+  }
+</style>

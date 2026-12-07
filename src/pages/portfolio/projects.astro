@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Pic from '../../components/Pic.astro';
+import { projects } from '../../data/site';
+const alts: Record<string, string> = {
+  'split-keyboard': 'The split keyboard mid-build: two 3D-printed halves wired on the bench beside a soldering iron',
+  'macro-pad': 'A small 3D-printed macro pad with printed key labels next to a keyboard with purple keycaps',
+  'leather-cardholder': 'A finished yellow leather cardholder with dark saddle stitching, a card tucked in the slot',
+};
+---
+<Base title="Projects" label="Projects"
+  description="Projects by Aamir Dhanani: Lisant and Agreement Archive (AI software), a hand-soldered split keyboard, a macro pad, handmade leather and client websites.">
+  <PageHead title="Projects" crumb={{ label: 'Work', href: '/portfolio/' }}
+    intro="Software I run, things I soldered or stitched, and websites for other people.">
+    <p slot="meta" class="mono">{projects.length} builds</p>
+  </PageHead>
+  <section class="wrap section--tight">
+    <ol class="builds">
+      {projects.map((p, i) => (
+        <li class:list={['build', { 'build--img': p.image }]} id={p.slug}>
+          <span class="build__n mono">{String(i + 1).padStart(2, '0')}</span>
+          <div class="build__body">
+            <span class="label">{p.kind}</span>
+            <h2 class="h-l">{p.title}</h2>
+            <p class="build__sum">{p.summary}</p>
+            {p.url && <a class="btn build__btn" href={p.url} target="_blank" rel="noopener noreferrer">Visit {new URL(p.url).host} <span class="arw arw--ne" aria-hidden="true">↗</span></a>}
+          </div>
+          {p.image && <div class="build__media"><Pic k={p.image} alt={alts[p.slug] ?? p.title} ratio="4/3" sizes="(max-width: 860px) 100vw, 40vw" /></div>}
+        </li>
+      ))}
+    </ol>
+  </section>
+</Base>
+
+<style>
+  .builds { list-style: none; padding: 0; border-top: 1px solid var(--c-line); }
+  .build { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 1.5rem; padding-block: calc(var(--u) * 4); border-bottom: 1px solid var(--c-line); scroll-margin-top: 6rem; }
+  .build__n { grid-column: 1 / span 1; color: var(--c-muted); padding-top: 0.4rem; }
+  .build__body { grid-column: 2 / span 5; display: grid; gap: 0.6rem; align-content: start; }
+  .build__sum { max-width: 46ch; }
+  .build__btn { justify-self: start; margin-top: 0.8rem; }
+  .build__media { grid-column: 8 / -1; }
+  .build:not(.build--img) .build__body { grid-column: 2 / span 8; }
+  @media (max-width: 860px) {
+    .build__n { grid-column: 1 / -1; padding: 0; }
+    .build__body, .build:not(.build--img) .build__body, .build__media { grid-column: 1 / -1; }
+  }
+</style>

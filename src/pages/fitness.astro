@@ -1,0 +1,137 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { fitness, fmtDate, fmtDuration, n } from '../lib/media';
+
+const ytd = fitness.ytdStats, life = fitness.allTimeStats;
+const year = new Date(fitness.lastUpdated).getUTCFullYear();
+const acts = fitness.recentActivities;
+const heat = fitness.heatmap;
+const active = heat.filter((d) => d.count > 0).length;
+// Heatmap: columns are weeks (Sun-start), rows are weekdays.
+const first = new Date(heat[0].date + 'T00:00:00Z');
+const offset = first.getUTCDay();
+const cells = heat.map((d, i) => ({ ...d, col: Math.floor((i + offset) / 7), row: (i + offset) % 7 }));
+const weeks = cells[cells.length - 1].col + 1;
+const months = cells.filter((c) => c.date.endsWith('-01')).map((c) => ({ col: c.col, label: new Date(c.date + 'T00:00:00Z').toLocaleDateString('en-CA', { month: 'short', timeZone: 'UTC' }) }));
+const C = 13, G = 3;
+const stale = (Date.now() - new Date(fitness.lastUpdated).getTime()) / 864e5 > 7;
+const label = (t: string) => t.replace('WeightTraining', 'Strength').replace('Indoor Cardio', 'Cardio');
+---
+<Base title="Fitness" label="Fitness"
+  description={`Aamir Dhanani’s training log from Garmin: ${n(life.run.distance)} km run across ${n(life.run.count)} runs, this year’s totals, recent routes and a year of activity.`}>
+  <PageHead title="Training log" intro={stale ? `Pulled from my Garmin. Syncing is paused right now, so this is the log as of ${fmtDate(fitness.lastUpdated)}. Nothing here is typed in by hand.` : 'Pulled from my Garmin every six hours. Nothing here is typed in by hand.'}>
+    <p slot="meta" class="mono">Last synced<br />{fmtDate(fitness.lastUpdated)}</p>
+  </PageHead>
+
+  <section class="wrap section--tight" aria-labelledby="totals-h">
+    <h2 id="totals-h" class="sr-only">Totals</h2>
+    <div class="totals">
+      <div class="totals__col">
+        <h3 class="label">{year} so far</h3>
+        <dl class="big">
+          <div><dt>Run</dt><dd><span class="big__n num" data-count={ytd.run.distance}>{n(ytd.run.distance)}</span> <span class="big__u mono">km</span></dd></div>
+          <div><dt>Runs</dt><dd><span class="big__n num">{ytd.run.count}</span></dd></div>
+          <div><dt>Hours running</dt><dd><span class="big__n num">{ytd.run.time}</span> <span class="big__u mono">h</span></dd></div>
+          <div><dt>Swims</dt><dd><span class="big__n num">{ytd.swim.count}</span> <span class="big__u mono">{ytd.swim.distance} km total</span></dd></div>
+        </dl>
+      </div>
+      <div class="totals__col">
+        <h3 class="label">Lifetime</h3>
+        <dl class="big">
+          <div><dt>Run</dt><dd><span class="big__n num" data-count={life.run.distance}>{n(life.run.distance)}</span> <span class="big__u mono">km</span></dd></div>
+          <div><dt>Runs</dt><dd><span class="big__n num">{n(life.run.count)}</span></dd></div>
+          <div><dt>Ride</dt><dd><span class="big__n num">{n(life.ride.distance)}</span> <span class="big__u mono">km</span></dd></div>
+          <div><dt>Hours run and ridden</dt><dd><span class="big__n num">{life.run.time + life.ride.time}</span> <span class="big__u mono">h</span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="routes-h">
+    <div class="head">
+      <h2 id="routes-h" class="h-xl" data-split="lines">Recent sessions</h2>
+      <p class="muted small">{fitness.weeklyCount > 0 ? `${fitness.weeklyCount} sessions and ${fitness.weeklyTotalDistance} km in the last seven days.` : 'Nothing logged in the last seven days. These are the latest ones.'}</p>
+    </div>
+    <ul class="acts">
+      {acts.map((a) => (
+        <li class="act">
+          <div class="act__map">
+            {a.route ? (
+              <svg class="route" viewBox="0 0 100 70" role="img" aria-label={`Route of ${a.name}`}>
+                <path d={a.route.d} pathLength="1" />
+                <circle class="route__start" cx={a.route.sx} cy={a.route.sy} r="1.6" />
+                <circle class="route__end" cx={a.route.ex} cy={a.route.ey} r="1.8" />
+              </svg>
+            ) : (
+              <span class="act__nomap label">{label(a.type)}, no GPS</span>
+            )}
+          </div>
+          <h3 class="act__name">{a.name}</h3>
+          <dl class="act__data mono">
+            <div><dt class="sr-only">Date</dt><dd>{fmtDate(a.startDate)}</dd></div>
+            {Number(a.distance) > 0 && <div><dt class="sr-only">Distance</dt><dd>{a.distance} km</dd></div>}
+            <div><dt class="sr-only">Moving time</dt><dd>{fmtDuration(a.movingTime)}</dd></div>
+            {a.type === 'Run' && a.pace && <div><dt class="sr-only">Pace</dt><dd>{a.pace}</dd></div>}
+          </dl>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap section" aria-labelledby="year-h">
+    <div class="head">
+      <h2 id="year-h" class="h-xl" data-split="lines">The last year</h2>
+      <p class="muted small">{active} active days out of {heat.length}. Darker squares mean more sessions that day.</p>
+    </div>
+    <div class="heat" data-heat tabindex="0" role="region" aria-label="Activity heatmap, scrolls sideways on small screens">
+      <svg viewBox={`0 0 ${weeks * (C + G) + 30} ${7 * (C + G) + 22}`} role="img" aria-label={`Activity heatmap: ${active} active days in the last ${heat.length}`}>
+        {months.map((m) => <text x={30 + m.col * (C + G)} y="12" class="heat__m">{m.label}</text>)}
+        {['Mon', 'Wed', 'Fri'].map((d, i) => <text x="0" y={22 + (i * 2 + 1) * (C + G) + C - 2} class="heat__m">{d}</text>)}
+        {cells.map((c) => (
+          <rect x={30 + c.col * (C + G)} y={22 + c.row * (C + G)} width={C} height={C} class={`heat__c heat__c--${c.intensity}`}>
+            <title>{fmtDate(c.date)}: {c.count === 0 ? 'rest' : c.count === 1 ? '1 session' : `${c.count} sessions`}</title>
+          </rect>
+        ))}
+      </svg>
+    </div>
+    <p class="heat__cue">Latest weeks first. Swipe right for earlier months.</p>
+  </section>
+</Base>
+
+<style>
+  .totals { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
+  .totals__col { border-top: 2px solid var(--c-fg); padding-top: 0.8rem; }
+  .big { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 3) var(--gutter); margin-top: calc(var(--u) * 2.5); }
+  .big dt { font-size: var(--t-s); color: var(--c-muted); }
+  .big dd { margin-top: 0.3rem; display: flex; align-items: baseline; gap: 0.3em; flex-wrap: wrap; }
+  .big__n { font-stretch: 125%; font-weight: 800; font-size: clamp(2.4rem, 1rem + 3.6vw, 4.75rem); letter-spacing: -0.045em; line-height: 0.95; }
+  .big__u { color: var(--c-muted); }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem var(--gutter); margin-bottom: calc(var(--u) * 3); }
+  .head p { max-width: 34ch; }
+  .acts { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: calc(var(--u) * 3) var(--gutter); }
+  .act { border-top: 1px solid var(--c-line); padding-top: 0.8rem; }
+  .act__map { aspect-ratio: 10/7; display: grid; place-items: center; background: var(--c-panel); margin-bottom: 0.8rem; }
+  .act__map svg { width: 100%; height: 100%; }
+  .act__map path { stroke-width: 1.1; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.4s var(--ease-trace); }
+  .act__nomap { color: var(--c-muted); }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .act:hover .act__map path { animation: retrace 1.6s var(--ease-trace); }
+  }
+  @keyframes retrace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  .act__name { font-weight: 650; font-stretch: 108%; }
+  .act__data { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; color: var(--c-muted); margin-top: 0.3rem; }
+  .heat { overflow-x: auto; border-top: 1px solid var(--c-line); padding-top: 1rem; }
+  .heat:focus-visible { outline-offset: 4px; }
+  .heat svg { width: 100%; min-width: 52rem; height: auto; }
+  .heat__m { font-family: var(--f-mono); font-size: 10px; fill: var(--c-muted); }
+  .heat__c { fill: var(--c-data); }
+  .heat__c--0 { fill: var(--c-panel); }
+  .heat__c--1 { opacity: 0.35; }
+  .heat__c--2 { opacity: 0.6; }
+  .heat__c--3 { opacity: 0.8; }
+  @media (max-width: 1100px) { .acts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 860px) { .totals { grid-template-columns: 1fr; row-gap: calc(var(--u) * 4); } .acts { grid-template-columns: 1fr 1fr; } }
+  .heat__cue { display: none; font-size: var(--t-xs); color: var(--c-muted); margin-top: 0.6rem; }
+  @media (max-width: 860px) { .heat__cue { display: block; } }
+</style>

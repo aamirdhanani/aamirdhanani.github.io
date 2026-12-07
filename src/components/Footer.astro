@@ -1,0 +1,27 @@
+---
+interface Props { cta?: boolean }
+const { cta = true } = Astro.props;
+import { site } from '../data/site';
+import { fitness, fmtDate } from '../lib/media';
+const synced = fmtDate(fitness.lastUpdated);
+---
+<footer class="foot">
+  <div class="wrap grid">
+    {cta && <p class="foot__big display" aria-hidden="true">Say hi.</p>}
+    {cta && <div class="foot__row">
+      <a class="btn btn--solid" href={`mailto:${site.email}`}>
+        <span>{site.email}</span><span class="arw arw--ne" aria-hidden="true">↗</span>
+      </a>
+      <ul class="foot__socials" aria-label="Elsewhere">
+        {site.socials.map((s) => (
+          <li><a class="trace" href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a></li>
+        ))}
+      </ul>
+    </div>}
+    <div class="foot__small">
+      <span>© {new Date().getFullYear()} {site.name}. {site.location}.</span>
+      <span class="foot__live">Run data last synced from Garmin {synced}</span>
+      <span>Set in Archivo and JetBrains Mono. <a class="trace" href="#main">Back to top</a></span>
+    </div>
+  </div>
+</footer>

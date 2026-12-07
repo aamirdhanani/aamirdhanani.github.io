@@ -1,0 +1,1318 @@
+{
+ "images/hobbies/3dprinting": {
+  "src": "images/hobbies/3dprinting.jpg",
+  "w": 3024,
+  "h": 4032,
+  "color": "#989888",
+  "bytes": 1649963
+ },
+ "images/hobbies/camping": {
+  "src": "images/hobbies/camping.JPG",
+  "w": 2048,
+  "h": 1536,
+  "color": "#080808",
+  "bytes": 461697
+ },
+ "images/hobbies/drivingirl": {
+  "src": "images/hobbies/drivingirl.jpg",
+  "w": 2268,
+  "h": 4032,
+  "color": "#f8f8f8",
+  "bytes": 1395554
+ },
+ "images/hobbies/flyingdrone": {
+  "src": "images/hobbies/flyingdrone.jpg",
+  "w": 1284,
+  "h": 1450,
+  "color": "#f8f8f8",
+  "bytes": 251358
+ },
+ "images/hobbies/flyingplane": {
+  "src": "images/hobbies/flyingplane.jpg",
+  "w": 4032,
+  "h": 3024,
+  "color": "#5888d8",
+  "bytes": 2604916
+ },
+ "images/hobbies/food": {
+  "src": "images/hobbies/food.jpg",
+  "w": 1284,
+  "h": 1131,
+  "color": "#b86828",
+  "bytes": 418887
+ },
+ "images/hobbies/leatherwork": {
+  "src": "images/hobbies/leatherwork.jpg",
+  "w": 1284,
+  "h": 1183,
+  "color": "#a87828",
+  "bytes": 338238
+ },
+ "images/hobbies/music": {
+  "src": "images/hobbies/music.jpg",
+  "w": 1284,
+  "h": 1116,
+  "color": "#380818",
+  "bytes": 228016
+ },
+ "images/hobbies/photography": {
+  "src": "images/hobbies/photography.jpg",
+  "w": 2048,
+  "h": 1365,
+  "color": "#f8f8f8",
+  "bytes": 378578
+ },
+ "images/hobbies/simracing": {
+  "src": "images/hobbies/simracing.jpg",
+  "w": 1284,
+  "h": 937,
+  "color": "#080808",
+  "bytes": 260860
+ },
+ "images/hobbies/skiing": {
+  "src": "images/hobbies/skiing.jpg",
+  "w": 1284,
+  "h": 960,
+  "color": "#c8c8c8",
+  "bytes": 164900
+ },
+ "images/hobbies/watchingf1": {
+  "src": "images/hobbies/watchingf1.jpg",
+  "w": 1284,
+  "h": 823,
+  "color": "#080808",
+  "bytes": 172609
+ },
+ "images/hobbies/watchingnba": {
+  "src": "images/hobbies/watchingnba.jpg",
+  "w": 3024,
+  "h": 4032,
+  "color": "#080818",
+  "bytes": 2957569
+ },
+ "images/homepage/hero-2": {
+  "src": "images/homepage/hero-2.jpg",
+  "w": 1050,
+  "h": 1400,
+  "color": "#c8d8e8",
+  "bytes": 170020
+ },
+ "images/homepage/hero-3": {
+  "src": "images/homepage/hero-3.jpg",
+  "w": 1050,
+  "h": 1400,
+  "color": "#e8e8f8",
+  "bytes": 248938
+ },
+ "images/homepage/hero-4": {
+  "src": "images/homepage/hero-4.jpg",
+  "w": 1050,
+  "h": 1400,
+  "color": "#f8f8f8",
+  "bytes": 293635
+ },
+ "images/homepage/hero-5": {
+  "src": "images/homepage/hero-5.jpg",
+  "w": 1050,
+  "h": 1400,
+  "color": "#98b8d8",
+  "bytes": 576892
+ },
+ "images/homepage/me": {
+  "src": "images/homepage/me.jpg",
+  "w": 2048,
+  "h": 1365,
+  "color": "#f80848",
+  "bytes": 314492
+ },
+ "images/msca/headshot": {
+  "src": "images/msca/headshot.jpg",
+  "w": 800,
+  "h": 800,
+  "color": "#e8f8f8",
+  "bytes": 100694
+ },
+ "images/photography/automotive": {
+  "src": "images/photography/automotive.jpg",
+  "w": 500,
+  "h": 500,
+  "color": "#181818",
+  "bytes": 81967
+ },
+ "images/photography/city": {
+  "src": "images/photography/city.jpg",
+  "w": 500,
+  "h": 333,
+  "color": "#080808",
+  "bytes": 31081
+ },
+ "images/photography/food": {
+  "src": "images/photography/food.jpg",
+  "w": 500,
+  "h": 500,
+  "color": "#c8c8b8",
+  "bytes": 43059
+ },
+ "images/photography/formula1": {
+  "src": "images/photography/formula1.jpg",
+  "w": 500,
+  "h": 375,
+  "color": "#888888",
+  "bytes": 54926
+ },
+ "images/photography/nature": {
+  "src": "images/photography/nature.jpg",
+  "w": 500,
+  "h": 500,
+  "color": "#d8d8e8",
+  "bytes": 55217
+ },
+ "images/photography/stilllife": {
+  "src": "images/photography/stilllife.jpg",
+  "w": 333,
+  "h": 500,
+  "color": "#583828",
+  "bytes": 21421
+ },
+ "images/projects/portfolioproject": {
+  "src": "images/projects/PortfolioProject.jpg",
+  "w": 1154,
+  "h": 606,
+  "color": "#f8f8f8",
+  "bytes": 40406
+ },
+ "images/projects/leathercardholder": {
+  "src": "images/projects/leathercardholder.jpg",
+  "w": 1284,
+  "h": 1044,
+  "color": "#c89838",
+  "bytes": 207916
+ },
+ "images/projects/macropad": {
+  "src": "images/projects/macropad.jpg",
+  "w": 3024,
+  "h": 4032,
+  "color": "#383838",
+  "bytes": 2008391
+ },
+ "images/projects/splitkeeb": {
+  "src": "images/projects/splitkeeb.jpg",
+  "w": 4032,
+  "h": 3024,
+  "color": "#c89828",
+  "bytes": 1727434
+ },
+ "images/racing/2022niagarahalfmarathon": {
+  "src": "images/racing/2022niagarahalfmarathon.jpg",
+  "w": 1236,
+  "h": 818,
+  "color": "#080808",
+  "bytes": 526531
+ },
+ "images/racing/2022ultranightrun": {
+  "src": "images/racing/2022ultranightrun.jpg",
+  "w": 1236,
+  "h": 1012,
+  "color": "#180808",
+  "bytes": 241901
+ },
+ "images/racing/2024britarun": {
+  "src": "images/racing/2024britarun.jpg",
+  "w": 1230,
+  "h": 744,
+  "color": "#0828a8",
+  "bytes": 165601
+ },
+ "images/racing/2024underarmour": {
+  "src": "images/racing/2024underarmour.jpg",
+  "w": 1238,
+  "h": 710,
+  "color": "#183848",
+  "bytes": 315867
+ },
+ "images/racing/tcshalfmarathon": {
+  "src": "images/racing/TCShalfmarathon.jpg",
+  "w": 2190,
+  "h": 1446,
+  "color": "#f8f8f8",
+  "bytes": 709592
+ },
+ "images/racing/gonutsfordonuts": {
+  "src": "images/racing/gonutsfordonuts.jpg",
+  "w": 2515,
+  "h": 1687,
+  "color": "#383848",
+  "bytes": 1095699
+ },
+ "images/racing/sunburn": {
+  "src": "images/racing/sunburn.jpg",
+  "w": 1234,
+  "h": 778,
+  "color": "#181828",
+  "bytes": 253351
+ },
+ "images/travel/italywithfam": {
+  "src": "images/travel/italywithfam.jpg",
+  "w": 4032,
+  "h": 3024,
+  "color": "#4878c8",
+  "bytes": 1598593
+ },
+ "images/travel/newhamp": {
+  "src": "images/travel/newhamp.JPG",
+  "w": 5712,
+  "h": 4284,
+  "color": "#4868a8",
+  "bytes": 4331580
+ },
+ "images/travel/novascotia": {
+  "src": "images/travel/novascotia.jpg",
+  "w": 4032,
+  "h": 3024,
+  "color": "#d8e8e8",
+  "bytes": 1952644
+ },
+ "photography/automotive/1": {
+  "src": "photography/Automotive/1.JPG",
+  "w": 4000,
+  "h": 4000,
+  "color": "#181818",
+  "bytes": 2475612
+ },
+ "photography/automotive/10": {
+  "src": "photography/Automotive/10.JPG",
+  "w": 3456,
+  "h": 5998,
+  "color": "#585868",
+  "bytes": 4555067
+ },
+ "photography/automotive/11": {
+  "src": "photography/Automotive/11.jpg",
+  "w": 3850,
+  "h": 1857,
+  "color": "#180808",
+  "bytes": 1104716
+ },
+ "photography/automotive/12": {
+  "src": "photography/Automotive/12.jpg",
+  "w": 4000,
+  "h": 6000,
+  "color": "#080808",
+  "bytes": 2758975
+ },
+ "photography/automotive/13": {
+  "src": "photography/Automotive/13.jpg",
+  "w": 4000,
+  "h": 6000,
+  "color": "#080808",
+  "bytes": 2396418
+ },
+ "photography/automotive/14": {
+  "src": "photography/Automotive/14.jpg",
+  "w": 4000,
+  "h": 6000,
+  "color": "#080808",
+  "bytes": 1225754
+ },
+ "photography/automotive/15": {
+  "src": "photography/Automotive/15.jpg",
+  "w": 3023,
+  "h": 3023,
+  "color": "#d8b888",
+  "bytes": 1332710
+ },
+ "photography/automotive/16": {
+  "src": "photography/Automotive/16.jpg",
+  "w": 2000,
+  "h": 3000,
+  "color": "#080808",
+  "bytes": 927352
+ },
+ "photography/automotive/17": {
+  "src": "photography/Automotive/17.jpg",
+  "w": 3575,
+  "h": 5363,
+  "color": "#080808",
+  "bytes": 1475030
+ },
+ "photography/automotive/19": {
+  "src": "photography/Automotive/19.JPG",
+  "w": 6000,
+  "h": 4000,
+  "color": "#080808",
+  "bytes": 3048173
+ },
+ "photography/automotive/2": {
+  "src": "photography/Automotive/2.JPG",
+  "w": 4000,
+  "h": 4000,
+  "color": "#882828",
+  "bytes": 2998690
+ },
+ "photography/automotive/21": {
+  "src": "photography/Automotive/21.JPG",
+  "w": 4000,
+  "h": 6000,
+  "color": "#080808",
+  "bytes": 3634591
+ },
+ "photography/automotive/22": {
+  "src": "photography/Automotive/22.JPG",
+  "w": 4000,
+  "h": 6000,
+  "color": "#080808",
+  "bytes": 1913771
+ },
+ "photography/automotive/3": {
+  "src": "photography/Automotive/3.JPG",
+  "w": 4000,
+  "h": 4000,
+  "color": "#181818",
+  "bytes": 2162466
+ },
+ "photography/automotive/4": {
+  "src": "photography/Automotive/4.JPG",
+  "w": 4000,
+  "h": 4000,
+  "color": "#181818",
+  "bytes": 2492846
+ },
+ "photography/automotive/5": {
+  "src": "photography/Automotive/5.JPG",
+  "w": 6240,
+  "h": 4160,
+  "color": "#080808",
+  "bytes": 4635316
+ },
+ "photography/automotive/6": {
+  "src": "photography/Automotive/6.JPG",
+  "w": 4000,
+  "h": 2250,
+  "color": "#181818",
+  "bytes": 1629759
+ },
+ "photography/automotive/7": {
+  "src": "photography/Automotive/7.JPG",
+  "w": 4000,
+  "h": 6000,
+  "color": "#a8b8b8",
+  "bytes": 3006631
+ },
+ "photography/automotive/8": {
+  "src": "photography/Automotive/8.jpg",
+  "w": 3996,
+  "h": 3996,
+  "color": "#787888",
+  "bytes": 800568
+ },
+ "photography/automotive/9": {
+  "src": "photography/Automotive/9.JPG",
+  "w": 6000,
+  "h": 4000,
+  "color": "#383838",
+  "bytes": 4539666
+ },
+ "photography/automotive/img-0241": {
+  "src": "photography/Automotive/IMG_0241.JPG",
+  "w": 6000,
+  "h": 4000,
+  "color": "#080808",
+  "bytes": 3475465
+ },
+ "photography/automotive/img-1746": {
+  "src": "photography/Automotive/IMG_1746.JPG",
+  "w": 4000,
+  "h": 6000,
+  "color": "#181818",
+  "bytes": 1609795
+ },
+ "photography/automotive/img-1832": {
+  "src": "photography/Automotive/IMG_1832.JPG",
+  "w": 4000,
+  "h": 6000,
+  "color": "#080808",
+  "bytes": 2668082
+ },
+ "photography/automotive/img-1864": {
+  "src": "photography/Automotive/IMG_1864.JPG",
+  "w": 4000,
+  "h": 6000,
+  "color": "#080808",
+  "bytes": 1975092
+ },
+ "photography/automotive/img-1914": {
+  "src": "photography/Automotive/IMG_1914.JPG",
+  "w": 6000,
+  "h": 4000,
+  "color": "#080808",
+  "bytes": 2185175
+ },
+ "photography/automotive/img-2092": {
+  "src": "photography/Automotive/IMG_2092.JPG",
+  "w": 4000,
+  "h": 6000,
+  "color": "#787878",
+  "bytes": 3338546
+ },
+ "photography/automotive/img-2117": {
+  "src": "photography/Automotive/IMG_2117.JPG",
+  "w": 4000,
+  "h": 6000,
+  "color": "#585858",
+  "bytes": 2549908
+ },
+ "photography/automotive/img-2363": {
+  "src": "photography/Automotive/IMG_2363.JPG",
+  "w": 6000,
+  "h": 4000,
+  "color": "#787878",
+  "bytes": 3119333
+ },
+ "photography/automotive/img-2733": {
+  "src": "photography/Automotive/IMG_2733.JPG",
+  "w": 3368,
+  "h": 6000,
+  "color": "#080808",
+  "bytes": 2319388
+ },
+ "photography/automotive/mg-9078": {
+  "src": "photography/Automotive/_MG_9078.jpg",
+  "w": 2000,
+  "h": 3000,
+  "color": "#080808",
+  "bytes": 2015271
+ },
+ "photography/city/1": {
+  "src": "photography/City/1.JPG",
+  "w": 6000,
+  "h": 4000,
+  "color": "#080808",
+  "bytes": 2249491
+ },
+ "photography/city/6": {
+  "src": "photography/City/6.JPG",
+  "w": 3502,
+  "h": 3502,
+  "color": "#e8e8e8",
+  "bytes": 1912562
+ },
+ "photography/city/7": {
+  "src": "photography/City/7.JPG",
+  "w": 4000,
+  "h": 6000,
+  "color": "#383838",
+  "bytes": 3074377
+ },
+ "photography/city/img-0151": {
+  "src": "photography/City/IMG_0151.JPG",
+  "w": 1537,
+  "h": 2049,
+  "color": "#080808",
+  "bytes": 527098
+ },
+ "photography/city/img-0197": {
+  "src": "photography/City/IMG_0197.JPG",
+  "w": 1537,
+  "h": 2049,
+  "color": "#080808",
+  "bytes": 595371
+ },
+ "photography/city/img-1450": {
+  "src": "photography/City/IMG_1450.JPG",
+  "w": 6000,
+  "h": 4000,
+  "color": "#a8c8e8",
+  "bytes": 2793745
+ },
+ "photography/city/img-2058": {
+  "src": "photography/City/IMG_2058.JPG",
+  "w": 4000,
+  "h": 6000,
+  "color": "#080808",
+  "bytes": 2530511
+ },
+ "photography/city/img-2097": {
+  "src": "photography/City/IMG_2097.JPG",
+  "w": 4000,
+  "h": 6000,
+  "color": "#181818",
+  "bytes": 1740514
+ },
+ "photography/city/img-2309": {
+  "src": "photography/City/IMG_2309.JPG",
+  "w": 6000,
+  "h": 4000,
+  "color": "#483828",
+  "bytes": 3073719
+ },
+ "photography/city/img-2414": {
+  "src": "photography/City/IMG_2414.JPG",
+  "w": 4000,
+  "h": 6000,
+  "color": "#c8c8c8",
+  "bytes": 2921803
+ },
+ "photography/city/img-3110": {
+  "src": "photography/City/IMG_3110.JPG",
+  "w": 4000,
+  "h": 5328,
+  "color": "#a8b8d8",
+  "bytes": 1930252
+ },
+ "photography/city/img-3133": {
+  "src": "photography/City/IMG_3133.JPG",
+  "w": 4000,
+  "h": 6000,
+  "color": "#78a8f8",
+  "bytes": 3672909
+ },
+ "photography/city/img-3146": {
+  "src": "photography/City/IMG_3146.JPG",
+  "w": 6000,
+  "h": 4000,
+  "color": "#a8d8f8",
+  "bytes": 2962531
+ },
+ "photography/city/img-3169": {
+  "src": "photography/City/IMG_3169.JPG",
+  "w": 4000,
+  "h": 5328,
+  "color": "#78b8f8",
+  "bytes": 2662370
+ },
+ "photography/city/img-3198": {
+  "src": "photography/City/IMG_3198.JPG",
+  "w": 4000,
+  "h": 5328,
+  "color": "#98c8f8",
+  "bytes": 3282617
+ },
+ "photography/city/img-3230": {
+  "src": "photography/City/IMG_3230.JPG",
+  "w": 4000,
+  "h": 5328,
+  "color": "#5888d8",
+  "bytes": 2418601
+ },
+ "photography/city/img-3231": {
+  "src": "photography/City/IMG_3231.JPG",
+  "w": 4000,
+  "h": 5328,
+  "color": "#a8c8f8",
+  "bytes": 3152276
+ },
+ "photography/city/img-3250": {
+  "src": "photography/City/IMG_3250.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#5888c8",
+  "bytes": 3803775
+ },
+ "photography/city/img-3252": {
+  "src": "photography/City/IMG_3252.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#88b8f8",
+  "bytes": 3298043
+ },
+ "photography/city/img-3256": {
+  "src": "photography/City/IMG_3256.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#6898d8",
+  "bytes": 3521990
+ },
+ "photography/city/img-3281": {
+  "src": "photography/City/IMG_3281.JPG",
+  "w": 4000,
+  "h": 5328,
+  "color": "#68a8f8",
+  "bytes": 2744424
+ },
+ "photography/city/img-3301": {
+  "src": "photography/City/IMG_3301.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#f8f8f8",
+  "bytes": 3344969
+ },
+ "photography/city/img-3349": {
+  "src": "photography/City/IMG_3349.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#080808",
+  "bytes": 3140306
+ },
+ "photography/city/img-3350": {
+  "src": "photography/City/IMG_3350.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#080808",
+  "bytes": 3571668
+ },
+ "photography/city/img-3378": {
+  "src": "photography/City/IMG_3378.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#88b8e8",
+  "bytes": 1659025
+ },
+ "photography/city/img-3485": {
+  "src": "photography/City/IMG_3485.JPG",
+  "w": 4000,
+  "h": 5328,
+  "color": "#080808",
+  "bytes": 2965064
+ },
+ "photography/city/img-3504": {
+  "src": "photography/City/IMG_3504.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#5888c8",
+  "bytes": 4179279
+ },
+ "photography/city/img-3506": {
+  "src": "photography/City/IMG_3506.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#88b8f8",
+  "bytes": 2878014
+ },
+ "photography/city/img-3587": {
+  "src": "photography/City/IMG_3587.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#f8f8f8",
+  "bytes": 4616917
+ },
+ "photography/city/img-3590": {
+  "src": "photography/City/IMG_3590.JPG",
+  "w": 4000,
+  "h": 5328,
+  "color": "#a8c8f8",
+  "bytes": 2123128
+ },
+ "photography/city/img-3613": {
+  "src": "photography/City/IMG_3613.JPG",
+  "w": 4000,
+  "h": 6000,
+  "color": "#181818",
+  "bytes": 4592072
+ },
+ "photography/city/img-8350": {
+  "src": "photography/City/IMG_8350.JPG",
+  "w": 1702,
+  "h": 1276,
+  "color": "#080808",
+  "bytes": 451596
+ },
+ "photography/city/img-8520": {
+  "src": "photography/City/IMG_8520.JPG",
+  "w": 6000,
+  "h": 4000,
+  "color": "#080808",
+  "bytes": 3663001
+ },
+ "photography/city/img-9944": {
+  "src": "photography/City/IMG_9944.JPG",
+  "w": 4000,
+  "h": 6000,
+  "color": "#181818",
+  "bytes": 3954759
+ },
+ "photography/city/img-9956": {
+  "src": "photography/City/IMG_9956.JPG",
+  "w": 4000,
+  "h": 6000,
+  "color": "#f8f8f8",
+  "bytes": 3258569
+ },
+ "photography/food/1": {
+  "src": "photography/Food/1.jpg",
+  "w": 4000,
+  "h": 4000,
+  "color": "#c8c8b8",
+  "bytes": 3142156
+ },
+ "photography/food/3": {
+  "src": "photography/Food/3.JPG",
+  "w": 4000,
+  "h": 4000,
+  "color": "#d8d8d8",
+  "bytes": 4546593
+ },
+ "photography/food/4": {
+  "src": "photography/Food/4.jpg",
+  "w": 6000,
+  "h": 4000,
+  "color": "#080808",
+  "bytes": 2734006
+ },
+ "photography/food/5": {
+  "src": "photography/Food/5.jpg",
+  "w": 4000,
+  "h": 6000,
+  "color": "#e8f8f8",
+  "bytes": 2711534
+ },
+ "photography/formula-1/img-3653": {
+  "src": "photography/Formula 1/IMG_3653.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#181828",
+  "bytes": 3021440
+ },
+ "photography/formula-1/img-3659": {
+  "src": "photography/Formula 1/IMG_3659.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#888888",
+  "bytes": 2419059
+ },
+ "photography/formula-1/img-3673": {
+  "src": "photography/Formula 1/IMG_3673.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#787878",
+  "bytes": 2264637
+ },
+ "photography/formula-1/img-3681": {
+  "src": "photography/Formula 1/IMG_3681.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#787878",
+  "bytes": 2759135
+ },
+ "photography/formula-1/img-3687": {
+  "src": "photography/Formula 1/IMG_3687.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#080818",
+  "bytes": 2359569
+ },
+ "photography/formula-1/img-3709": {
+  "src": "photography/Formula 1/IMG_3709.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#787878",
+  "bytes": 2809115
+ },
+ "photography/formula-1/img-3712": {
+  "src": "photography/Formula 1/IMG_3712.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#787878",
+  "bytes": 2331192
+ },
+ "photography/formula-1/img-3731": {
+  "src": "photography/Formula 1/IMG_3731.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#787878",
+  "bytes": 2805599
+ },
+ "photography/formula-1/img-3737": {
+  "src": "photography/Formula 1/IMG_3737.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#78b888",
+  "bytes": 2598340
+ },
+ "photography/formula-1/img-3749": {
+  "src": "photography/Formula 1/IMG_3749.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#686868",
+  "bytes": 2555568
+ },
+ "photography/formula-1/img-3762": {
+  "src": "photography/Formula 1/IMG_3762.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#888888",
+  "bytes": 2168097
+ },
+ "photography/formula-1/img-3785": {
+  "src": "photography/Formula 1/IMG_3785.JPG",
+  "w": 4000,
+  "h": 5328,
+  "color": "#787878",
+  "bytes": 2278133
+ },
+ "photography/formula-1/img-3804": {
+  "src": "photography/Formula 1/IMG_3804.JPG",
+  "w": 4000,
+  "h": 5328,
+  "color": "#686868",
+  "bytes": 2288259
+ },
+ "photography/formula-1/img-3806": {
+  "src": "photography/Formula 1/IMG_3806.JPG",
+  "w": 4000,
+  "h": 5328,
+  "color": "#686868",
+  "bytes": 2972076
+ },
+ "photography/formula-1/img-3841": {
+  "src": "photography/Formula 1/IMG_3841.JPG",
+  "w": 4000,
+  "h": 5328,
+  "color": "#686868",
+  "bytes": 2324787
+ },
+ "photography/formula-1/img-3874": {
+  "src": "photography/Formula 1/IMG_3874.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#585858",
+  "bytes": 2397259
+ },
+ "photography/formula-1/img-3884": {
+  "src": "photography/Formula 1/IMG_3884.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#585858",
+  "bytes": 2260102
+ },
+ "photography/formula-1/img-3889": {
+  "src": "photography/Formula 1/IMG_3889.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#585858",
+  "bytes": 2299278
+ },
+ "photography/formula-1/img-3911": {
+  "src": "photography/Formula 1/IMG_3911.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#585858",
+  "bytes": 2233625
+ },
+ "photography/formula-1/img-3995": {
+  "src": "photography/Formula 1/IMG_3995.JPG",
+  "w": 4000,
+  "h": 5328,
+  "color": "#787878",
+  "bytes": 3128230
+ },
+ "photography/formula-1/img-4007": {
+  "src": "photography/Formula 1/IMG_4007.JPG",
+  "w": 4000,
+  "h": 5328,
+  "color": "#787878",
+  "bytes": 2307696
+ },
+ "photography/formula-1/img-4026": {
+  "src": "photography/Formula 1/IMG_4026.JPG",
+  "w": 4000,
+  "h": 5328,
+  "color": "#286858",
+  "bytes": 2349516
+ },
+ "photography/formula-1/img-4440": {
+  "src": "photography/Formula 1/IMG_4440.JPG",
+  "w": 4000,
+  "h": 5328,
+  "color": "#787878",
+  "bytes": 3493252
+ },
+ "photography/formula-1/img-4967": {
+  "src": "photography/Formula 1/IMG_4967.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#384858",
+  "bytes": 1937949
+ },
+ "photography/formula-1/img-4974": {
+  "src": "photography/Formula 1/IMG_4974.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#286868",
+  "bytes": 2071185
+ },
+ "photography/formula-1/img-4993": {
+  "src": "photography/Formula 1/IMG_4993.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#184848",
+  "bytes": 1729648
+ },
+ "photography/formula-1/img-5080": {
+  "src": "photography/Formula 1/IMG_5080.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#98a8c8",
+  "bytes": 2211067
+ },
+ "photography/formula-1/img-5091": {
+  "src": "photography/Formula 1/IMG_5091.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#485878",
+  "bytes": 2487728
+ },
+ "photography/formula-1/img-5153": {
+  "src": "photography/Formula 1/IMG_5153.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#281828",
+  "bytes": 2229463
+ },
+ "photography/formula-1/img-5177": {
+  "src": "photography/Formula 1/IMG_5177.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#687898",
+  "bytes": 2423616
+ },
+ "photography/formula-1/img-5201": {
+  "src": "photography/Formula 1/IMG_5201.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#181828",
+  "bytes": 1943928
+ },
+ "photography/formula-1/img-5215": {
+  "src": "photography/Formula 1/IMG_5215.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#485868",
+  "bytes": 1866265
+ },
+ "photography/formula-1/img-5222": {
+  "src": "photography/Formula 1/IMG_5222.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#b8a898",
+  "bytes": 1880201
+ },
+ "photography/formula-1/img-5270": {
+  "src": "photography/Formula 1/IMG_5270.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#281828",
+  "bytes": 2227729
+ },
+ "photography/formula-1/img-5276": {
+  "src": "photography/Formula 1/IMG_5276.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#98a8c8",
+  "bytes": 1991952
+ },
+ "photography/formula-1/img-5840": {
+  "src": "photography/Formula 1/IMG_5840.JPG",
+  "w": 6000,
+  "h": 3368,
+  "color": "#f8f8f8",
+  "bytes": 3242440
+ },
+ "photography/formula-1/img-5858": {
+  "src": "photography/Formula 1/IMG_5858.JPG",
+  "w": 6000,
+  "h": 3368,
+  "color": "#787878",
+  "bytes": 3013590
+ },
+ "photography/formula-1/img-5911": {
+  "src": "photography/Formula 1/IMG_5911.JPG",
+  "w": 6000,
+  "h": 3368,
+  "color": "#888888",
+  "bytes": 2543193
+ },
+ "photography/formula-1/img-5943": {
+  "src": "photography/Formula 1/IMG_5943.JPG",
+  "w": 6000,
+  "h": 3368,
+  "color": "#888888",
+  "bytes": 2283455
+ },
+ "photography/formula-1/img-5982": {
+  "src": "photography/Formula 1/IMG_5982.JPG",
+  "w": 6000,
+  "h": 3368,
+  "color": "#888888",
+  "bytes": 3377840
+ },
+ "photography/formula-1/img-6072": {
+  "src": "photography/Formula 1/IMG_6072.JPG",
+  "w": 6000,
+  "h": 3368,
+  "color": "#181828",
+  "bytes": 2869568
+ },
+ "photography/formula-1/img-6128": {
+  "src": "photography/Formula 1/IMG_6128.JPG",
+  "w": 3368,
+  "h": 6000,
+  "color": "#989898",
+  "bytes": 3202163
+ },
+ "photography/formula-1/img-6134": {
+  "src": "photography/Formula 1/IMG_6134.JPG",
+  "w": 3368,
+  "h": 6000,
+  "color": "#181828",
+  "bytes": 2738368
+ },
+ "photography/formula-1/img-6149": {
+  "src": "photography/Formula 1/IMG_6149.JPG",
+  "w": 3368,
+  "h": 6000,
+  "color": "#989898",
+  "bytes": 9392010
+ },
+ "photography/formula-1/img-6150": {
+  "src": "photography/Formula 1/IMG_6150.JPG",
+  "w": 3368,
+  "h": 6000,
+  "color": "#989898",
+  "bytes": 3593672
+ },
+ "photography/formula-1/img-6151": {
+  "src": "photography/Formula 1/IMG_6151.JPG",
+  "w": 3368,
+  "h": 6000,
+  "color": "#989898",
+  "bytes": 3051719
+ },
+ "photography/formula-1/img-6198": {
+  "src": "photography/Formula 1/IMG_6198.JPG",
+  "w": 3368,
+  "h": 6000,
+  "color": "#989898",
+  "bytes": 3460532
+ },
+ "photography/formula-1/img-6215": {
+  "src": "photography/Formula 1/IMG_6215.JPG",
+  "w": 3368,
+  "h": 6000,
+  "color": "#888888",
+  "bytes": 3609988
+ },
+ "photography/formula-1/img-6237": {
+  "src": "photography/Formula 1/IMG_6237.JPG",
+  "w": 3368,
+  "h": 6000,
+  "color": "#787878",
+  "bytes": 2510696
+ },
+ "photography/formula-1/img-6270": {
+  "src": "photography/Formula 1/IMG_6270.JPG",
+  "w": 3368,
+  "h": 6000,
+  "color": "#888888",
+  "bytes": 3997195
+ },
+ "photography/formula-1/img-6280": {
+  "src": "photography/Formula 1/IMG_6280.JPG",
+  "w": 3368,
+  "h": 6000,
+  "color": "#989898",
+  "bytes": 3436162
+ },
+ "photography/formula-1/img-6313": {
+  "src": "photography/Formula 1/IMG_6313.JPG",
+  "w": 3368,
+  "h": 6000,
+  "color": "#686868",
+  "bytes": 3157118
+ },
+ "photography/formula-1/img-6317": {
+  "src": "photography/Formula 1/IMG_6317.JPG",
+  "w": 3368,
+  "h": 6000,
+  "color": "#585858",
+  "bytes": 3207714
+ },
+ "photography/formula-1/img-6327": {
+  "src": "photography/Formula 1/IMG_6327.JPG",
+  "w": 3368,
+  "h": 6000,
+  "color": "#181828",
+  "bytes": 3350123
+ },
+ "photography/formula-1/img-6350": {
+  "src": "photography/Formula 1/IMG_6350.JPG",
+  "w": 3368,
+  "h": 6000,
+  "color": "#787878",
+  "bytes": 2778737
+ },
+ "photography/formula-1/img-6363": {
+  "src": "photography/Formula 1/IMG_6363.JPG",
+  "w": 3368,
+  "h": 6000,
+  "color": "#888888",
+  "bytes": 2716903
+ },
+ "photography/formula-1/img-6377": {
+  "src": "photography/Formula 1/IMG_6377.JPG",
+  "w": 3368,
+  "h": 6000,
+  "color": "#787878",
+  "bytes": 2542896
+ },
+ "photography/formula-1/img-6411": {
+  "src": "photography/Formula 1/IMG_6411.JPG",
+  "w": 3368,
+  "h": 6000,
+  "color": "#888888",
+  "bytes": 3568854
+ },
+ "photography/formula-1/img-6418": {
+  "src": "photography/Formula 1/IMG_6418.JPG",
+  "w": 3368,
+  "h": 6000,
+  "color": "#888888",
+  "bytes": 2592168
+ },
+ "photography/formula-1/img-6545": {
+  "src": "photography/Formula 1/IMG_6545.JPG",
+  "w": 6000,
+  "h": 3368,
+  "color": "#787878",
+  "bytes": 2195860
+ },
+ "photography/formula-1/img-6624": {
+  "src": "photography/Formula 1/IMG_6624.JPG",
+  "w": 6000,
+  "h": 3368,
+  "color": "#5898d8",
+  "bytes": 3817356
+ },
+ "photography/formula-1/img-6677": {
+  "src": "photography/Formula 1/IMG_6677.JPG",
+  "w": 6000,
+  "h": 3368,
+  "color": "#787878",
+  "bytes": 2477249
+ },
+ "photography/formula-1/img-6794": {
+  "src": "photography/Formula 1/IMG_6794.JPG",
+  "w": 6000,
+  "h": 3368,
+  "color": "#888888",
+  "bytes": 2104572
+ },
+ "photography/formula-1/img-6846": {
+  "src": "photography/Formula 1/IMG_6846.JPG",
+  "w": 6000,
+  "h": 3368,
+  "color": "#787878",
+  "bytes": 2280109
+ },
+ "photography/formula-1/img-6885": {
+  "src": "photography/Formula 1/IMG_6885.JPG",
+  "w": 6000,
+  "h": 3368,
+  "color": "#181828",
+  "bytes": 3931580
+ },
+ "photography/formula-1/img-6895": {
+  "src": "photography/Formula 1/IMG_6895.JPG",
+  "w": 6000,
+  "h": 3368,
+  "color": "#181828",
+  "bytes": 3346982
+ },
+ "photography/formula-1/img-6941": {
+  "src": "photography/Formula 1/IMG_6941.JPG",
+  "w": 6000,
+  "h": 3368,
+  "color": "#181828",
+  "bytes": 4230724
+ },
+ "photography/formula-1/img-6959": {
+  "src": "photography/Formula 1/IMG_6959.JPG",
+  "w": 6000,
+  "h": 3368,
+  "color": "#484848",
+  "bytes": 3721026
+ },
+ "photography/formula-1/img-7030": {
+  "src": "photography/Formula 1/IMG_7030.JPG",
+  "w": 3368,
+  "h": 6000,
+  "color": "#d8d8e8",
+  "bytes": 1265621
+ },
+ "photography/nature/img-2847": {
+  "src": "photography/Nature/IMG_2847.JPG",
+  "w": 4000,
+  "h": 4000,
+  "color": "#d8d8e8",
+  "bytes": 1745763
+ },
+ "photography/nature/img-2910": {
+  "src": "photography/Nature/IMG_2910.JPG",
+  "w": 4000,
+  "h": 5328,
+  "color": "#b8b8c8",
+  "bytes": 1945283
+ },
+ "photography/nature/img-3197": {
+  "src": "photography/Nature/IMG_3197.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#88b8f8",
+  "bytes": 3277390
+ },
+ "photography/nature/img-3433": {
+  "src": "photography/Nature/IMG_3433.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#98b8e8",
+  "bytes": 2224138
+ },
+ "photography/nature/img-3445": {
+  "src": "photography/Nature/IMG_3445.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#98a8b8",
+  "bytes": 1837859
+ },
+ "photography/nature/img-3523": {
+  "src": "photography/Nature/IMG_3523.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#080808",
+  "bytes": 1585574
+ },
+ "photography/nature/img-3535": {
+  "src": "photography/Nature/IMG_3535.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#98b8e8",
+  "bytes": 3200578
+ },
+ "photography/nature/img-3539": {
+  "src": "photography/Nature/IMG_3539.JPG",
+  "w": 5328,
+  "h": 4000,
+  "color": "#b8c8e8",
+  "bytes": 2712481
+ },
+ "photography/nature/bird": {
+  "src": "photography/Nature/bird.JPG",
+  "w": 6000,
+  "h": 4000,
+  "color": "#3868a8",
+  "bytes": 1418254
+ },
+ "photography/still-life/2": {
+  "src": "photography/Still life/2.JPG",
+  "w": 4000,
+  "h": 6000,
+  "color": "#583828",
+  "bytes": 2195850
+ },
+ "photography/still-life/3": {
+  "src": "photography/Still life/3.JPG",
+  "w": 4000,
+  "h": 6000,
+  "color": "#f8f8f8",
+  "bytes": 1220556
+ }
+}

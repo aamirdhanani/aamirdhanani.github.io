@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import TripMap from '../components/TripMap.astro';
+import Pic from '../components/Pic.astro';
+import travel from '../data/travel.json';
+import places from '../data/places.json';
+const trips = travel.timeline.flatMap((y) => y.items.map((i) => ({ ...i, year: y.year })));
+const imgKey = (src: string) => src ? 'images/travel/' + src.split('/').pop()!.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-') : '';
+const alts: Record<string, string> = {
+  'images/travel/newhamp': 'At the summit sign on Mount Washington, New Hampshire',
+  'images/travel/italywithfam': 'Family trip in Italy',
+  'images/travel/novascotia': 'Trip to Halifax, Nova Scotia',
+};
+---
+<Base title="Travel" label="Travel"
+  description={`Where Aamir Dhanani has been: ${new Set(places.pins.map((p) => p.name)).size} places across North America, Europe and India, and a log of every trip since 2022.`}>
+  <PageHead title="On the road" intro="Road trips, Formula 1 weekends, ski days and visits to family. Each line on the map is one trip, joined in the order I drove it.">
+    <p slot="meta" class="mono">{new Set(places.pins.map((p) => p.name)).size} places<br />{trips.length} trips logged</p>
+  </PageHead>
+  <TripMap />
+  <section class="wrap section">
+    {travel.timeline.map((y) => (
+      <div class="year">
+        <h2 class="year__n display" data-split="lines">{y.year}</h2>
+        <ol class="rows">
+          {y.items.map((t) => (
+            <li class="row">
+              <div class="row__in trip">
+                <span class="mono">{t.month}</span>
+                <span class="trip__body">
+                  <span class="h-m">{t.location}</span>
+                  <span class="muted">{t.description}</span>
+                </span>
+                {t.image && <Pic k={imgKey(t.image)} alt={alts[imgKey(t.image)] ?? t.location} ratio="4/3" sizes="12rem" class="trip__img" />}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))}
+  </section>
+</Base>
+
+<style>
+  .year { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); margin-bottom: calc(var(--u) * 7); }
+  .year__n { grid-column: 1 / span 4; font-size: var(--t-xl); align-self: start; position: sticky; top: 5.5rem; }
+  .year .rows { grid-column: 5 / -1; }
+  .trip { grid-template-columns: 7rem minmax(0, 1fr) auto; align-items: start; }
+  .trip__body { display: grid; gap: 0.3rem; }
+  .trip__body .muted { font-size: var(--t-s); }
+  :global(.trip__img) { width: 10rem; }
+  @media (max-width: 860px) {
+    .year__n, .year .rows { grid-column: 1 / -1; position: static; }
+    .year__n { margin-bottom: 1rem; }
+    .trip { grid-template-columns: 1fr; row-gap: 0.4rem; }
+    :global(.trip__img) { width: 100%; max-width: 20rem; }
+  }
+</style>

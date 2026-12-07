@@ -1,0 +1,97 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { site } from '../data/site';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/tokens.css';
+import '../styles/engine.css';
+import '../styles/site.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  theme?: 'dark';
+  noindex?: boolean;
+  label?: string;   // name shown on the page-transition panel when arriving here
+  footerCta?: boolean;
+}
+const { title, description = site.description, image = '/og.png', theme, noindex = false, label, footerCta = true } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.role}`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+const ogImage = new URL(image, Astro.site ?? site.url).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: site.url,
+  email: `mailto:${site.email}`,
+  jobTitle: 'MSc Business Analytics student',
+  alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'Brock University' }],
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'Ivey Business School, Western University' },
+  address: { '@type': 'PostalAddress', addressRegion: 'ON', addressCountry: 'CA' },
+  sameAs: site.socials.map((s) => s.href),
+};
+---
+<!doctype html>
+<html lang="en" transition:animate="none" data-theme={theme} data-label={label ?? title ?? 'Home'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content={theme === 'dark' ? '#101211' : '#e8ebe8'} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <link rel="preload" href="/fonts/archivo-100_900-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+    <script is:inline>
+      // Day or night from the visitor's own clock (night 19:00 to 07:00). ?mode=day|night overrides, for checking.
+      (function () {
+        var q = new URLSearchParams(location.search).get('mode');
+        var h = new Date().getHours();
+        var night = q ? q === 'night' : h >= 19 || h < 7;
+        if (night) document.documentElement.dataset.mode = 'night';
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m && night) m.setAttribute('content', '#101211');
+      })();
+      document.documentElement.classList.add('js');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+    </script>
+    <ClientRouter fallback="swap" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="curtain" transition:persist="curtain" aria-hidden="true">
+      <div class="curtain__panel"><span class="curtain__meta" data-curtain-meta></span><span class="curtain__label" data-curtain-label></span><span class="curtain__edge"></span></div>
+    </div>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer cta={footerCta} />
+    <script>
+      import { start } from '../engine/astro';
+      import { setupMotion } from '../motion/setup';
+      start(setupMotion);
+    </script>
+    <script is:inline data-goatcounter="https://aamirdhanani.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  </body>
+</html>

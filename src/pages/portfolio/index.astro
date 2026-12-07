@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Pic from '../../components/Pic.astro';
+import { series, projects, races } from '../../data/site';
+import { seriesPhotos } from '../../lib/media';
+const frames = series.reduce((a, s) => a + seriesPhotos(s.dir).length, 0);
+const logs = [
+  { n: '01', title: 'Photography', href: '/portfolio/photography/', meta: `${frames} frames, ${series.length} series`, text: 'Cars, Formula 1, cities and the outdoors. All shot by me.', img: 'photography/automotive/img-1914', alt: 'The front of a yellow Porsche 911, headlight and bonnet in close-up' },
+  { n: '02', title: 'Projects', href: '/portfolio/projects/', meta: `${projects.length} builds`, text: 'Software I run, keyboards I soldered and a few websites for other people.', img: 'images/projects/macropad', alt: 'A small 3D-printed macro pad with printed key labels next to a keyboard with purple keycaps' },
+  { n: '03', title: 'Racing', href: '/portfolio/racing/', meta: `${races.length} races since 2022`, text: 'Every race I’ve finished, from a first 10K to a 15-hour ultra, with times.', img: 'images/racing/2022niagarahalfmarathon', alt: 'Aamir and a friend wearing finisher medals after the 2022 Niagara Falls Half Marathon' },
+];
+---
+<Base title="Work" description="Aamir Dhanani’s work: photography of cars and Formula 1, software and hardware projects, and a log of every race finished since 2022." label="Work">
+  <PageHead title="Work" intro="Three logs: what I’ve photographed, what I’ve built and what I’ve run." />
+  <section class="wrap section--tight">
+    <ul class="logs">
+      {logs.map((l, i) => (
+        <li class="log">
+          <a href={l.href} data-label={l.title}>
+            <Pic k={l.img} alt={l.alt} ratio="4/3" frame priority={i === 0} sizes="(max-width: 860px) 100vw, 33vw" />
+            <span class="log__n mono">{l.n}</span>
+            <h2 class="log__title h-xl ruled">{l.title} <span class="arw" aria-hidden="true">→</span></h2>
+            <span class="log__meta mono">{l.meta}</span>
+            <p class="log__text muted">{l.text}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .logs { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  .log:nth-child(2) { margin-top: calc(var(--u) * 5); }
+  .log:nth-child(3) { margin-top: calc(var(--u) * 2.5); }
+  .log a { display: grid; gap: 0.6rem; }
+  .log__n { margin-top: 0.8rem; color: var(--c-muted); }
+  .log__title { font-size: var(--t-l); display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--c-fg); padding-bottom: 0.5rem; }
+  .log__text { font-size: var(--t-s); max-width: 34ch; }
+  @media (max-width: 860px) {
+    .logs { grid-template-columns: 1fr; row-gap: calc(var(--u) * 6); }
+    .log:nth-child(n) { margin-top: 0; }
+  }
+</style>

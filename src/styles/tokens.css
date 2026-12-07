@@ -1,0 +1,106 @@
+/* Tokens: map paper, ink, route blue. See DESIGN.md. */
+@font-face {
+  font-family: 'Archivo';
+  src: url('/fonts/archivo-100_900-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono.woff2') format('woff2');
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Metric-matched fallback so the swap doesn't shift layout. */
+@font-face {
+  font-family: 'Archivo Fallback';
+  src: local('Arial');
+  size-adjust: 104%;
+  ascent-override: 88%;
+  descent-override: 21%;
+}
+
+:root {
+  --c-bg: #e8ebe8;
+  --c-fg: #121513;
+  --c-muted: #555c57;
+  --c-line: rgb(18 21 19 / 0.14);
+  --c-curtain: #121513;
+  --c-panel: #dde1dd;
+
+  /* Accent roles (yellow). By day the route is road paint: hi-vis yellow cased in ink so it reads
+     on the light ground; ink carries focus rings and data. See [data-mode='night'] below.
+     accent: focus rings and text-level marks (3:1 on the ground)   mark: fills, tracks, dots, highlighter
+     route: GPS lines   data: heatmap and bars   ring: outline around yellow dots on light grounds */
+  --c-accent: #121513;
+  --c-on-accent: #e8ebe8;
+  --c-mark: #ffd60a;
+  --c-on-mark: #121513;
+  --c-route: #ffd60a;
+  --c-data: #121513;
+  --c-ring: #121513;
+  --c-menu-current: #ffd60a;
+  --route-filter: drop-shadow(0.7px 0 0 #121513) drop-shadow(-0.7px 0 0 #121513) drop-shadow(0 0.7px 0 #121513) drop-shadow(0 -0.7px 0 #121513);
+  --mark-mix: 75%;
+  --track-h: 4px;
+  --c-land: #d7dcd7;
+  --c-border: rgb(18 21 19 / 0.3);
+
+  --f-display: 'Archivo', 'Archivo Fallback', system-ui, sans-serif;
+  --f-body: 'Archivo', 'Archivo Fallback', system-ui, sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --t-mega: clamp(3.4rem, 0.9rem + 13.4vw, 15.5rem);
+  --t-xl: clamp(2.4rem, 1.2rem + 5.2vw, 6.25rem);
+  --t-l: clamp(1.6rem, 1.15rem + 1.9vw, 3rem);
+  --t-m: clamp(1.2rem, 1.05rem + 0.6vw, 1.6rem);
+  --t-body: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+  --t-s: 0.875rem;
+  --t-xs: 0.78rem;
+
+  --u: clamp(0.5rem, 0.35rem + 0.6vw, 1rem);
+  --gutter: clamp(1rem, 0.6rem + 1.6vw, 2.5rem);
+  --cols: 12;
+  --radius: 0px;
+
+  --z-gl: 0;
+  --z-content: 1;
+  --z-header: 50;
+  --z-menu: 60;
+  --z-cursor: 80;
+  --z-curtain: 90;
+  --z-loader: 100;
+
+  --ease-trace: cubic-bezier(0.165, 0.84, 0.44, 1);
+  color-scheme: light;
+}
+
+/* Night: after 7 pm and before 7 am on the visitor's own clock (set before first paint in Base.astro),
+   and always on the photo galleries, which read best as a dark light-table. Same roles, dark ground. */
+[data-theme='dark'], html[data-mode='night'] {
+  --c-bg: #101211;
+  --c-fg: #ecece6;
+  --c-muted: #9ba39d;
+  --c-line: rgb(236 236 230 / 0.15);
+  --c-panel: #1a1d1b;
+  --c-curtain: #ecece6;
+  --c-accent: #ffd60a;
+  --c-on-accent: #101211;
+  --c-mark: #ffd60a;
+  --c-on-mark: #101211;
+  --c-route: #ffd60a;
+  --c-data: #ffd60a;
+  --c-ring: transparent;
+  --c-menu-current: #101211;
+  --route-filter: none;
+  --mark-mix: 30%;
+  --track-h: 2px;
+  --c-land: #1c201d;
+  --c-border: rgb(236 236 230 / 0.22);
+  color-scheme: dark;
+}

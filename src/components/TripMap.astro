@@ -1,0 +1,182 @@
+---
+// Trip atlas, rendered to static SVG at build time (no map JS ships to visitors).
+// Base map: Natural Earth 1:50m land, country borders and lakes (public domain, via world-atlas and
+// src/data/geo/lakes-50m.json). Three Mercator panels: Europe gets the big one because it holds most pins.
+// Pins come from places.json. Pins that share a dated trip note ("Jun 2026 — ...") are joined in
+// logged order (a pin may repeat, e.g. home at the start and end of a road trip); a line breaks when two
+// stops are over 1,300 km apart, so separate trips in the same month (Mexico City, Muskoka) never join. Labels are placed automatically: as many names as fit without overlapping,
+// with separate placements for desktop and phone sizes.
+import { geoMercator, geoPath, geoGraticule, geoArea } from 'd3-geo';
+import { feature, mesh } from 'topojson-client';
+import world from 'world-atlas/countries-50m.json';
+import lakes from '../data/geo/lakes-50m.json';
+import places from '../data/places.json';
+import { clean } from '../lib/media';
+
+type Pin = (typeof places.pins)[number];
+// Unique places for dots and counts; the full list (with repeats) drives the trip lines.
+const pins = places.pins.filter((p, i, all) => all.findIndex((q) => q.name === p.name) === i);
+
+/* ---------- Trips ---------- */
+const km = (a: Pin, b: Pin) => {
+  const r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
+};
+const groups = new Map<string, Pin[]>();
+for (const p of places.pins) {
+  const key = p.note.includes('—') ? p.note.split('—')[0].trim() : `solo:${p.name}`;
+  groups.set(key, [...(groups.get(key) ?? []), p]);
+}
+const legs: [Pin, Pin][] = [];
+for (const g of groups.values()) for (let i = 1; i < g.length; i++) if (km(g[i - 1], g[i]) < 1300) legs.push([g[i - 1], g[i]]);
+
+/* ---------- Base map ---------- */
+const w = world as any;
+const land = feature(w, w.objects.land ?? w.objects.countries);
+const borders = mesh(w, w.objects.countries, (a: any, b: any) => a !== b);
+// d3 reads a ring wound the other way as "everything except this lake": flip any that cover over half the globe.
+const lakeShapes = {
+  ...lakes,
+  features: (lakes as any).features.map((f: any) => {
+    if (geoArea(f) <= 2 * Math.PI) return f;
+    const flip = (polys: any) => polys.map((ring: any) => [...ring].reverse());
+    const g = f.geometry;
+    return { ...f, geometry: { ...g, coordinates: g.type === 'Polygon' ? flip(g.coordinates) : g.coordinates.map(flip) } };
+  }),
+};
+
+// Short display names: "Nürburg (Nürburgring), Germany" -> "Nürburg".
+const short = (n: string) => {
+  if (n.startsWith('Washington, D.C.')) return 'Washington, D.C.';
+  if (n.startsWith('Torrance Barrens')) return 'Dark Sky Preserve';
+  return n.split(',')[0].replace(/\s*\(.*$/, '').replace(/ National Park$/, '').trim();
+};
+// Names placed first, so the best-known places win when space is tight.
+const priority = ['New York City', 'Montreal', 'Mexico City', 'Las Vegas', 'Halifax', 'Boston', 'Nashville', 'Cancun', 'Houston', 'Mount Washington',
+  'Amsterdam', 'Brussels', 'Monaco', 'Milan', 'Zurich', 'Rome', 'Naples', 'Munich', 'Stuttgart', 'Nürburg', 'Zandvoort', 'Innsbruck', 'Turin', 'Genoa',
+  'Verona', 'St. Moritz', 'Luxembourg City', 'Nice', 'Davos', 'Düsseldorf', 'Mumbai', 'Kolkata', 'Ahmedabad', 'Niagara Falls', 'Alabama', 'Ohio'];
+const rank = (p: Pin) => { const i = priority.indexOf(short(p.name)); return i < 0 ? 999 : i; };
+
+type Panel = { name: string; lng: [number, number]; lat: [number, number]; width: number; area: string; minLake?: number };
+const panels: Panel[] = [
+  { name: 'Europe', lng: [1.6, 16.9], lat: [39.9, 53.1], width: 600, area: 'eu' },
+  { name: 'North America', lng: [-122.5, -59.5], lat: [17.5, 48.8], width: 600, area: 'na', minLake: 1e-4 }, // big lakes only (~4,000 km² and up)
+  { name: 'India', lng: [67.5, 91], lat: [17.2, 25.4], width: 600, area: 'in' },
+];
+
+const sizes = { desk: { fs: 11, r: 4, pad: 3 }, mob: { fs: 19, r: 6.5, pad: 5 } };
+
+function build(p: Panel) {
+  // Clockwise ring: d3 treats a counter-clockwise one as the rest of the globe.
+  const box = { type: 'Polygon', coordinates: [[[p.lng[0], p.lat[0]], [p.lng[0], p.lat[1]], [p.lng[1], p.lat[1]], [p.lng[1], p.lat[0]], [p.lng[0], p.lat[0]]]] } as any;
+  const proj = geoMercator().fitWidth(p.width, box);
+  const [[, y0], [, y1]] = geoPath(proj).bounds(box);
+  const W = p.width, H = Math.round(y1 - y0);
+  proj.translate([proj.translate()[0], proj.translate()[1] - y0]).clipExtent([[0, 0], [W, H]]);
+  const path = geoPath(proj).digits(1);
+  const xy = (q: Pin) => proj([q.lng, q.lat])!.map((v) => +v.toFixed(1)) as [number, number];
+  const inside = (q: Pin) => q.lng >= p.lng[0] && q.lng <= p.lng[1] && q.lat >= p.lat[0] && q.lat <= p.lat[1];
+  const ps = pins.filter(inside).map((q) => ({ q, at: xy(q), label: short(q.name) }));
+
+  // Greedy label placement: try right, left, above, below; keep it if it hits no pin, no label and stays inside.
+  const place = ({ fs, r, pad }: { fs: number; r: number; pad: number }) => {
+    const boxes: [number, number, number, number][] = ps.map(({ at: [x, y] }) => [x - r, y - r, x + r, y + r]);
+    const seen = new Set<string>();
+    const out: { x: number; y: number; t: string; anchor: string }[] = [];
+    for (const { at: [x, y], label } of [...ps].sort((a, b) => rank(a.q) - rank(b.q))) {
+      if (seen.has(label)) continue;
+      const tw = label.length * fs * 0.56, th = fs;
+      const tries: [number, number, string][] = [
+        [x + r + pad, y + th * 0.35, 'start'], [x - r - pad, y + th * 0.35, 'end'],
+        [x, y - r - pad, 'middle'], [x, y + r + pad + th * 0.8, 'middle'],
+        [x + r + pad, y - r, 'start'], [x - r - pad, y + r + th * 0.6, 'end'],
+      ];
+      for (const [tx, ty, anchor] of tries) {
+        const x0 = anchor === 'start' ? tx : anchor === 'end' ? tx - tw : tx - tw / 2;
+        const b: [number, number, number, number] = [x0 - 1, ty - th * 0.85, x0 + tw + 1, ty + th * 0.25];
+        if (b[0] < 2 || b[2] > W - 2 || b[1] < 2 || b[3] > H - 2) continue;
+        if (boxes.some((o) => !(b[2] < o[0] || b[0] > o[2] || b[3] < o[1] || b[1] > o[3]))) continue;
+        boxes.push(b); seen.add(label);
+        out.push({ x: +tx.toFixed(1), y: +ty.toFixed(1), t: label, anchor });
+        break;
+      }
+    }
+    return out;
+  };
+
+  return {
+    ...p, W, H,
+    land: path(land as any) ?? '',
+    borders: path(borders as any) ?? '',
+    lakes: path({ ...lakeShapes, features: lakeShapes.features.filter((f: any) => geoArea(f) >= (p.minLake ?? 0)) } as any) ?? '',
+    grat: path(geoGraticule().step([5, 5])() as any) ?? '',
+    pins: ps,
+    legs: legs.filter(([a, b]) => inside(a) && inside(b)).map(([a, b]) => [xy(a), xy(b)]),
+    labels: { desk: place(sizes.desk), mob: place(sizes.mob) },
+  };
+}
+const atlas = panels.map(build);
+const total = pins.length;
+---
+<div class="atlas" data-tripmap>
+  {atlas.map((p) => (
+    <figure class={`atlas__panel atlas__panel--${p.area}`}>
+      <figcaption class="atlas__cap"><span class="atlas__name">{p.name}</span><span class="mono muted">{p.pins.length} of {total} places</span></figcaption>
+      <svg viewBox={`0 0 ${p.W} ${p.H}`} role="img" aria-label={`Map of ${p.name} with ${p.pins.length} places I have been: ${p.pins.map((x) => x.label).join(', ')}`}>
+        <g aria-hidden="true">
+          <path class="atlas__land" d={p.land} />
+          <path class="atlas__lakes" d={p.lakes} />
+          <path class="atlas__borders" d={p.borders} />
+          <path class="atlas__grat" d={p.grat} />
+        </g>
+        <g class="atlas__legs" aria-hidden="true">
+          {p.legs.map(([a, b]) => <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} pathLength="1" data-trip />)}
+        </g>
+        <g class="atlas__pins">
+          {p.pins.map(({ q, at }) => <circle cx={at[0]} cy={at[1]} r="4"><title>{clean(`${q.name}: ${q.note}`)}</title></circle>)}
+        </g>
+        <g class="atlas__labels atlas__labels--desk" aria-hidden="true">
+          {p.labels.desk.map((l) => <text x={l.x} y={l.y} text-anchor={l.anchor}>{l.t}</text>)}
+        </g>
+        <g class="atlas__labels atlas__labels--mob" aria-hidden="true">
+          {p.labels.mob.map((l) => <text x={l.x} y={l.y} text-anchor={l.anchor}>{l.t}</text>)}
+        </g>
+      </svg>
+    </figure>
+  ))}
+  <p class="atlas__credit">Base map: Natural Earth</p>
+</div>
+
+<style>
+  .atlas {
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: 'eu na' 'eu in' 'credit credit';
+    gap: calc(var(--u) * 2) var(--gutter); padding-inline: var(--gutter); max-width: 120rem; margin-inline: auto; align-items: start;
+  }
+  .atlas__panel { margin: 0; min-width: 0; }
+  .atlas__panel--eu { grid-area: eu; }
+  .atlas__panel--na { grid-area: na; }
+  .atlas__panel--in { grid-area: in; }
+  .atlas__cap { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--c-fg); margin-bottom: 0.6rem; }
+  .atlas__name { font-weight: 650; font-stretch: 110%; }
+  .atlas svg { width: 100%; height: auto; display: block; background: var(--c-bg); }
+  .atlas__land { fill: var(--c-land); }
+  .atlas__lakes { fill: var(--c-bg); }
+  .atlas__borders { fill: none; stroke: var(--c-border); stroke-width: 0.8; stroke-linejoin: round; }
+  .atlas__grat { fill: none; stroke: var(--c-line); stroke-width: 0.5; }
+  .atlas__legs { filter: var(--route-filter); }
+  .atlas__legs line { stroke: var(--c-route); stroke-width: 2.6; stroke-linecap: round; }
+  .atlas__pins circle { fill: var(--c-fg); stroke: var(--c-bg); stroke-width: 1.4; }
+  .atlas__labels text { font-family: var(--f-body); font-size: 11px; font-weight: 650; fill: var(--c-fg); paint-order: stroke; stroke: var(--c-bg); stroke-width: 3px; stroke-linejoin: round; }
+  .atlas__labels--mob { display: none; }
+  .atlas__credit { grid-area: credit; font-size: var(--t-xs); color: var(--c-muted); }
+  @media (max-width: 860px) {
+    .atlas { grid-template-columns: 1fr; grid-template-areas: 'eu' 'na' 'in' 'credit'; gap: calc(var(--u) * 4); }
+    .atlas__labels--desk { display: none; }
+    .atlas__labels--mob { display: inline; }
+    .atlas__labels text { font-size: 19px; stroke-width: 5px; }
+    .atlas__pins circle { r: 6.5px; stroke-width: 2px; }
+    .atlas__legs line { stroke-width: 4px; }
+    .atlas__borders { stroke-width: 1.4; }
+  }
+</style>

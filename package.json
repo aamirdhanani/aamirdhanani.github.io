@@ -1,26 +1,33 @@
 {
-  "name": "portfolio",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node scripts/fetch-garmin.js && npx @11ty/eleventy --serve",
-    "build": "node scripts/fetch-garmin.js && npx @11ty/eleventy",
-    "verify": "npx @11ty/eleventy && node scripts/verify-site.js",
-    "deploy": "node scripts/fetch-garmin.js && npx eleventy && cp -r dist/* . && git add -A && git commit -m \"Deploy site\" && git push origin main --force"
+  "name": "aamirdhanani-site",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "devDependencies": {
-    "@11ty/eleventy": "^3.1.2",
-    "playwright": "^1.61.1"
+  "scripts": {
+    "dev": "astro dev",
+    "media": "node scripts/optimize-media.mjs",
+    "garmin": "node scripts/fetch-garmin.cjs",
+    "build": "npm run media && astro build",
+    "preview": "astro preview",
+    "astro": "astro"
   },
   "dependencies": {
-    "dotenv": "^17.3.1",
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "d3-geo": "^3.1.2",
+    "dotenv": "^18.0.10",
+    "exifr": "^7.1.3",
     "garmin-connect": "^1.6.2",
-    "lightbox2": "^2.11.5"
+    "sharp": "^0.35.6",
+    "topojson-client": "^3.1.0",
+    "typescript": "^6.0.3",
+    "world-atlas": "^2.0.2"
   }
 }

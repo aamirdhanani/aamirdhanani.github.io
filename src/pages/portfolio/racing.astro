@@ -1,0 +1,63 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Pic from '../../components/Pic.astro';
+import { races } from '../../data/site';
+const totalKm = races.reduce((a, r) => a + r.km, 0);
+// Pace from km and time (honest arithmetic, shown per race).
+const pace = (r: (typeof races)[number]) => {
+  const [h, m, s] = r.time.split(':').map(Number);
+  const sec = (h * 3600 + m * 60 + s) / r.km;
+  return `${Math.floor(sec / 60)}:${String(Math.round(sec % 60)).padStart(2, '0')}`;
+};
+const longest = Math.max(...races.map((r) => r.km));
+---
+<Base title="Race results" label="Racing"
+  description="Every race Aamir Dhanani has finished since 2022, from a first 10K to the Niagara Falls Marathon and a 78.55 km ultra, with times and paces.">
+  <PageHead title="Racing" crumb={{ label: 'Work', href: '/portfolio/' }}
+    intro="Every race I’ve finished, newest first. The notes are what I remember most.">
+    <p slot="meta" class="mono">{races.length} races<br />{totalKm.toFixed(1)} km raced</p>
+  </PageHead>
+  <section class="wrap section--tight">
+    <div class="results" role="table" aria-label="Race results">
+      <div class="results__head" role="row">
+        <span role="columnheader">Year</span><span role="columnheader">Race</span><span role="columnheader">Distance</span><span role="columnheader">Time</span><span role="columnheader">Pace /km</span>
+      </div>
+      {races.map((r) => (
+        <div class:list={['result', { 'result--img': r.image }]} role="row">
+          <span class="mono" role="cell">{r.year}</span>
+          <span class="result__name" role="cell">
+            <span class="h-m">{r.name}</span>
+            <span class="result__note muted">{r.note}</span>
+          </span>
+          <span class="mono" role="cell">
+            <span class="result__bar" style={`--w:${(r.km / longest) * 100}%`} aria-hidden="true"></span>
+            {r.km} km
+          </span>
+          <span class="mono result__time" role="cell">{r.time.replace(/^0:/, '')}</span>
+          <span class="mono muted" role="cell">{pace(r)}</span>
+          {r.image && <div class="result__media"><Pic k={r.image} alt={`Aamir at the ${r.year} ${r.name}`} ratio="3/2" sizes="(max-width: 860px) 100vw, 24vw" /></div>}
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .results { border-top: 2px solid var(--c-fg); }
+  .results__head, .result { display: grid; grid-template-columns: 4.5rem minmax(0, 5fr) 1.6fr 1fr 0.8fr; column-gap: var(--gutter); align-items: baseline; }
+  .results__head { padding-block: 0.7rem; font-size: var(--t-xs); color: var(--c-muted); border-bottom: 1px solid var(--c-line); }
+  .result { padding-block: calc(var(--u) * 2); border-bottom: 1px solid var(--c-line); row-gap: 1rem; }
+  .result__name { display: grid; gap: 0.35rem; }
+  .result__note { font-size: var(--t-s); max-width: 54ch; }
+  .result__time { font-weight: 500; font-size: var(--t-s); }
+  .result__bar { display: block; height: 3px; width: var(--w); min-width: 6px; background: var(--c-data); margin-bottom: 0.45rem; }
+  .result__media { grid-column: 2 / span 2; max-width: 24rem; }
+  @media (max-width: 860px) {
+    .results__head { display: none; }
+    .result { grid-template-columns: 1fr 1fr 1fr; }
+    .result > :first-child { grid-column: 1 / -1; }
+    .result__name { grid-column: 1 / -1; }
+    .result__media { grid-column: 1 / -1; }
+  }
+</style>

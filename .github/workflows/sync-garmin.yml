@@ -1,43 +1,66 @@
-name: Sync Garmin & Deploy
+name: Sync Garmin, build and deploy
 
+# Every 6 hours: pull fresh Garmin data, commit it if it changed, then build the Astro site
+# and publish it with GitHub Pages (Settings > Pages > Source must be "GitHub Actions").
 on:
   schedule:
-    - cron: '0 */6 * * *'  # Every 6 hours
-  workflow_dispatch:        # Manual trigger button
+    - cron: '0 */6 * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
-  sync-and-deploy:
+  build:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
+          cache: npm
 
-      - name: Install dependencies
-        run: npm ci
+      - run: npm ci
 
       - name: Fetch Garmin data
+        if: github.event_name != 'push'
+        continue-on-error: true   # an expired token shouldn't stop the site from deploying
         env:
-          # A saved session token — a fresh email/password login from GitHub's
-          # datacenter IPs is blocked by Garmin. Regenerate locally when it
-          # expires: `node scripts/fetch-garmin.js --export-token`.
+          # A saved session token. Garmin blocks fresh logins from GitHub's IPs. Regenerate locally
+          # when it expires: `node scripts/fetch-garmin.cjs --export-token`, then update the secret.
           GARMIN_TOKEN: ${{ secrets.GARMIN_TOKEN }}
-        run: node scripts/fetch-garmin.js
+        run: node scripts/fetch-garmin.cjs
 
-      - name: Build site
-        run: npx @11ty/eleventy
-
-      - name: Deploy to GitHub Pages
+      - name: Commit new Garmin data
+        if: github.event_name != 'push'
         run: |
-          cp -r dist/* .
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git diff --cached --quiet || (git commit -m "Auto-sync Garmin data $(date -u +"%Y-%m-%d %H:%M UTC")" && git push)
+          git add src/data/fitness.json
+          git diff --cached --quiet || (git commit -m "Sync Garmin data $(date -u +'%Y-%m-%d %H:%M UTC')" && git push)
+
+      - name: Build
+        run: npm run build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

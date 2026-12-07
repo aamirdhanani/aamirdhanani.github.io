@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Off route" label="Off route" noindex description="This page doesn’t exist. Head back to Aamir Dhanani’s home page.">
+  <section class="off wrap">
+    <svg class="off__route route" viewBox="0 0 100 40" aria-hidden="true">
+      <path class="off__planned" d="M2 30 C 20 30, 26 10, 44 12 S 70 30, 98 20" pathLength="1" />
+      <path d="M2 30 C 20 30, 26 10, 44 12 L 60 2" pathLength="1" data-off />
+      <circle class="route__end" cx="60" cy="2" r="1.6" />
+    </svg>
+    <p class="mono off__code">404</p>
+    <h1 class="display off__t" data-split="lines" data-intro>Off route</h1>
+    <p class="off__x">This page isn’t on the map. It may have moved when the site was rebuilt.</p>
+    <p class="off__go"><a class="btn btn--solid" href="/">Back to the start <span class="arw" aria-hidden="true">→</span></a> <a class="trace" href="/portfolio/photography/">Photography</a></p>
+  </section>
+  <script is:inline>
+    // Old URLs from the previous site.
+    (function () {
+      var map = { '/portfolio/photography/CIty/': '/portfolio/photography/City/' };
+      var to = map[location.pathname];
+      if (to) location.replace(to);
+    })();
+  </script>
+</Base>
+
+<style>
+  .off { min-height: 100svh; display: grid; align-content: center; gap: calc(var(--u) * 2); padding-top: 6rem; }
+  .off__route { width: min(100%, 44rem); height: auto; max-height: 24vh; margin-bottom: calc(var(--u) * 1); }
+  .off__route path { stroke-width: 0.6; }
+  .off__planned { stroke: var(--c-line) !important; stroke-dasharray: 0.012 0.012; }
+  .off__code { color: var(--c-muted); }
+  .off__t { font-size: clamp(3rem, 1rem + 9vw, 10rem); }
+  .off__x { font-size: var(--t-m); max-width: 32ch; }
+  .off__go { display: flex; gap: var(--gutter); align-items: center; flex-wrap: wrap; margin-top: 1rem; }
+  .off__go .trace { font-weight: 600; }
+</style>

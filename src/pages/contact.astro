@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { site } from '../data/site';
+---
+<Base title="Contact" label="Contact" footerCta={false} description="Get in touch with Aamir Dhanani: email, LinkedIn, GitHub, Instagram and Strava. Open to good people, roles and projects.">
+  <PageHead title="Let’s talk" intro="A project, a role, or just a good conversation. I read everything that lands in my inbox." />
+  <section class="wrap section--tight">
+    <a class="mail" href={`mailto:${site.email}`}>
+      <span class="label">Email</span>
+      <span class="mail__addr">{site.email}</span>
+      <span class="arw arw--ne mail__arw" aria-hidden="true">↗</span>
+    </a>
+    <ul class="rows elsewhere">
+      {site.socials.map((s) => (
+        <li class="row">
+          <a href={s.href} target="_blank" rel="noopener noreferrer">
+            <span class="h-m">{s.label}</span>
+            <span class="muted">{s.handle}</span>
+            <span class="arw arw--ne" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="where muted">Based in {site.location}. Usually somewhere between London and Niagara.</p>
+  </section>
+</Base>
+
+<style>
+  .mail { position: relative; isolation: isolate; overflow: clip; display: grid; grid-template-columns: 1fr auto; gap: 0.6rem var(--gutter); padding: calc(var(--u) * 3) calc(var(--u) * 2); border: 2px solid var(--c-fg); transition: color 0.5s var(--ease-trace); }
+  .mail::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--c-fg); clip-path: inset(0 100% 0 0); transition: clip-path 0.6s var(--ease-trace); }
+  .mail .label { transition: color 0.5s; }
+  .mail__addr { font-stretch: 118%; font-weight: 750; letter-spacing: -0.035em; font-size: min(4.8vw, 4.6rem); line-height: 1; white-space: nowrap; grid-column: 1 / -1; }
+  .mail__arw { font-size: var(--t-l); grid-row: 1; grid-column: 2; justify-self: end; line-height: 1; }
+  .mail .label { grid-row: 1; grid-column: 1; }
+  @media (hover: hover) { .mail:hover { color: var(--c-bg); } .mail:hover::before { clip-path: inset(0); } .mail:hover .label { color: var(--c-bg); } }
+  .mail:focus-visible { color: var(--c-bg); }
+  .mail:focus-visible::before { clip-path: inset(0); }
+  .mail:focus-visible .label { color: var(--c-bg); }
+  .elsewhere { margin-top: calc(var(--u) * 6); }
+  .elsewhere a { grid-template-columns: 1fr 1fr auto; }
+  .where { margin-top: calc(var(--u) * 4); font-size: var(--t-s); }
+</style>

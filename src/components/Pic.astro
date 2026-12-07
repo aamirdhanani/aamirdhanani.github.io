@@ -1,0 +1,29 @@
+---
+// One of Aamir's images from media.json: sized, WebP, placeholder colour, lazy unless priority.
+import { img } from '../lib/media';
+interface Props {
+  k: string;
+  alt: string;
+  sizes?: string;
+  priority?: boolean;
+  ratio?: string;        // e.g. "4/5" to crop; default is the photo's own ratio
+  frame?: boolean;       // hover: the frame tightens
+  class?: string;
+}
+const { k, alt, sizes = '(max-width: 860px) 100vw, 50vw', priority = false, ratio, frame = false, class: cls = '' } = Astro.props;
+const i = img(k);
+const style = `--ph:${i.color};aspect-ratio:${ratio ?? `${i.w}/${i.h}`}`;
+---
+<div class:list={['pic', { 'pic--frame': frame }, cls]} style={style}>
+  <img
+    src={i.src}
+    srcset={i.srcset}
+    sizes={sizes}
+    width={i.w}
+    height={i.h}
+    alt={alt}
+    loading={priority ? 'eager' : 'lazy'}
+    decoding="async"
+    fetchpriority={priority ? 'high' : 'auto'}
+  />
+</div>

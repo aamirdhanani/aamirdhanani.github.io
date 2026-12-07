@@ -1,0 +1,14 @@
+---
+interface Props { title: string; intro?: string; crumb?: { label: string; href: string } }
+const { title, intro, crumb } = Astro.props;
+---
+<header class="page-head wrap">
+  <div class="grid">
+    <div class="page-head__title-wrap">
+      {crumb && <a class="page-head__crumb trace" href={crumb.href}><span class="arw arw--back" aria-hidden="true">←</span> {crumb.label}</a>}
+      <h1 class="page-head__title display" data-split="lines" data-intro>{title}</h1>
+    </div>
+    {intro && <p class="page-head__intro" data-reveal="fade" data-intro data-delay="0.25">{intro}</p>}
+    {Astro.slots.has('meta') && <div class="page-head__meta" data-reveal="fade" data-intro data-delay="0.35"><slot name="meta" /></div>}
+  </div>
+</header>

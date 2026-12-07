@@ -8,8 +8,8 @@ body { font-stretch: 100%; font-weight: 400; line-height: 1.5; background: var(-
 /* ---------- Layout primitives ---------- */
 .wrap { padding-inline: var(--gutter); max-width: 120rem; margin-inline: auto; }
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
-.section { padding-block: calc(var(--u) * 10) calc(var(--u) * 8); }
-.section--airy { padding-block: calc(var(--u) * 14) calc(var(--u) * 12); }
+.section { padding-block: calc(var(--u) * 7) calc(var(--u) * 5); }
+.section--airy { padding-block: calc(var(--u) * 10) calc(var(--u) * 7); }
 .section--tight { padding-block: calc(var(--u) * 5); }
 .rule { border: 0; border-top: 1px solid var(--c-line); }
 
@@ -39,14 +39,27 @@ body { font-stretch: 100%; font-weight: 400; line-height: 1.5; background: var(-
 @media (hover: hover) { .link:hover { background-size: 100% 0.85em, 100% 1.5px; } }
 .link:focus-visible { background-size: 100% 0.85em, 100% 1.5px; }
 
-/* Trace underline (nav, utility links): draws left to right; current page keeps it. */
+/* Trace underline (nav, utility links): a small route draws left to right and ends on a dot,
+   the same mark as the hero and the row hovers. The current page keeps it, like a "you are here" pin. */
 .trace {
-  background: linear-gradient(currentColor 0 0) left 100% / 0% 1.5px no-repeat;
+  position: relative;
+  background:
+    linear-gradient(var(--c-mark) 0 0) left calc(100% - 1px) / 0% 2px no-repeat,
+    linear-gradient(var(--c-ring) 0 0) left 100% / 0% 4px no-repeat;
   transition: background-size 0.5s var(--ease-trace);
   padding-block: 0.35em;
 }
-@media (hover: hover) { .trace:hover { background-size: 100% 1.5px; } }
-.trace:focus-visible, .trace[aria-current='page'] { background-size: 100% 1.5px; }
+.trace::after {
+  content: ''; position: absolute; right: -3px; bottom: -2px; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--c-mark); box-shadow: 0 0 0 1.5px var(--c-ring);
+  opacity: 0; scale: 0.4; transition: opacity 0.2s, scale 0.3s var(--ease-trace); pointer-events: none;
+}
+@media (hover: hover) {
+  .trace:hover { background-size: 100% 2px, 100% 4px; }
+  .trace:hover::after { opacity: 1; scale: 1; transition-delay: 0.35s; }
+}
+.trace:focus-visible, .trace[aria-current='page'] { background-size: 100% 2px, 100% 4px; }
+.trace:focus-visible::after, .trace[aria-current='page']::after { opacity: 1; scale: 1; }
 
 /* Arrows advance in the direction of travel. */
 .arw { display: inline-block; transition: translate 0.45s var(--ease-trace); }
@@ -169,7 +182,7 @@ html.frame-away .head-bg { translate: 0 -120%; }
 a:focus-visible .pic--frame img { scale: 1.04; }
 
 /* ---------- Footer finale ---------- */
-.foot { padding-top: calc(var(--u) * 7); padding-bottom: calc(var(--u) * 2.5); border-top: 1px solid var(--c-line); margin-top: calc(var(--u) * 6); }
+.foot { padding-top: calc(var(--u) * 6); padding-bottom: calc(var(--u) * 2.5); border-top: 1px solid var(--c-line); margin-top: calc(var(--u) * 4); }
 .foot__big { grid-column: 1 / -1; font-size: clamp(3rem, 1rem + 10vw, 11rem); }
 .foot__row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: calc(var(--u) * 3); margin-top: calc(var(--u) * 4); }
 .foot__socials { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 2.2); list-style: none; padding: 0; }
@@ -189,5 +202,6 @@ a:focus-visible .pic--frame img { scale: 1.04; }
 
 @media (prefers-reduced-motion: reduce) {
   .ruled::after, .site-head__dot, .link,
-  .row::after, .row::before, .trace, .btn::before, .arw, .pic--frame img { transition: none; }
+  .row::after, .row::before, .trace, .trace::after, .btn::before, .arw, .pic--frame img { transition: none; }
 }
+[data-count] { display: inline-block; }

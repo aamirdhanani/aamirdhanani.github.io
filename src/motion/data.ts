@@ -1,19 +1,16 @@
-// Recorded numbers count up once when they arrive; trip routes trace on when the map scrolls in.
+// Recorded numbers trace on once when they arrive; trip routes trace on when the map scrolls in.
 import { gsap } from 'gsap';
 import { onPage, prefersReducedMotion } from '../engine';
 
+// Recorded numbers never show a value that isn't true: the final figure is wiped on left to right,
+// like a line being traced, instead of counting up through wrong numbers.
 export function startCounters() {
   onPage(() => {
     if (prefersReducedMotion()) return;
     document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
-      const to = parseFloat(el.dataset.count || '0');
-      const final = el.textContent;
-      const o = { v: 0 };
-      gsap.to(o, {
-        v: to, duration: 1.8, ease: 'expo.out',
+      gsap.fromTo(el, { clipPath: 'inset(0% 100% 0% 0%)' }, {
+        clipPath: 'inset(0% 0% 0% 0%)', duration: 0.9, ease: 'power2.out', clearProps: 'clipPath',
         scrollTrigger: { trigger: el, start: 'top 90%', once: true },
-        onUpdate: () => { el.textContent = Math.round(o.v).toLocaleString('en-CA'); },
-        onComplete: () => { el.textContent = final; },
       });
     });
   });
@@ -38,7 +35,16 @@ export function startTripDraw() {
 export function startHeatScroll() {
   onPage(() => {
     const h = document.querySelector<HTMLElement>('[data-heat]');
-    if (h && h.scrollWidth > h.clientWidth) h.scrollLeft = h.scrollWidth;
+    if (!h || h.scrollWidth <= h.clientWidth) return;
+    // Show the latest weeks, but never start on a half-cut month label: back up to show it whole.
+    let left = h.scrollWidth - h.clientWidth;
+    const base = h.getBoundingClientRect().left - h.scrollLeft;
+    h.querySelectorAll<SVGTextElement>('[data-month]').forEach((t) => {
+      const r = t.getBoundingClientRect();
+      const x = r.left - base;
+      if (x < left && x + r.width > left) left = x - 4;
+    });
+    h.scrollLeft = left;
   });
 }
 

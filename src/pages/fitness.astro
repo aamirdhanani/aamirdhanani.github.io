@@ -85,8 +85,8 @@ const label = (t: string) => t.replace('WeightTraining', 'Strength').replace('In
       <p class="muted small">{active} active days out of {heat.length}. Darker squares mean more sessions that day.</p>
     </div>
     <div class="heat" data-heat tabindex="0" role="region" aria-label="Activity heatmap, scrolls sideways on small screens">
-      <svg viewBox={`0 0 ${weeks * (C + G) + 30} ${7 * (C + G) + 22}`} role="img" aria-label={`Activity heatmap: ${active} active days in the last ${heat.length}`}>
-        {months.map((m) => <text x={30 + m.col * (C + G)} y="12" class="heat__m">{m.label}</text>)}
+      <svg viewBox={`0 0 ${weeks * (C + G) + 52} ${7 * (C + G) + 22}`} role="img" aria-label={`Activity heatmap: ${active} active days in the last ${heat.length}`}>
+        {months.map((m) => <text x={30 + m.col * (C + G)} y="12" class="heat__m" data-month>{m.label}</text>)}
         {['Mon', 'Wed', 'Fri'].map((d, i) => <text x="0" y={22 + (i * 2 + 1) * (C + G) + C - 2} class="heat__m">{d}</text>)}
         {cells.map((c) => (
           <rect x={30 + c.col * (C + G)} y={22 + c.row * (C + G)} width={C} height={C} class={`heat__c heat__c--${c.intensity}`}>
@@ -95,7 +95,7 @@ const label = (t: string) => t.replace('WeightTraining', 'Strength').replace('In
         ))}
       </svg>
     </div>
-    <p class="heat__cue">Latest weeks first. Swipe right for earlier months.</p>
+    <p class="heat__cue">Showing the latest weeks. Swipe right for earlier months.</p>
   </section>
 </Base>
 

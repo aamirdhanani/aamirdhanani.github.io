@@ -18,7 +18,7 @@ const logs = [
       {logs.map((l, i) => (
         <li class="log">
           <a href={l.href} data-label={l.title}>
-            <Pic k={l.img} alt={l.alt} ratio="4/3" frame priority={i === 0} sizes="(max-width: 860px) 100vw, 33vw" />
+            <Pic k={l.img} alt={l.alt} ratio="4/3" frame priority={i === 0} eager sizes="(max-width: 860px) 100vw, 33vw" />
             <span class="log__n mono">{l.n}</span>
             <h2 class="log__title h-xl ruled">{l.title} <span class="arw" aria-hidden="true">→</span></h2>
             <span class="log__meta mono">{l.meta}</span>

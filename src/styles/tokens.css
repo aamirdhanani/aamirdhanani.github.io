@@ -28,7 +28,7 @@
 :root {
   --c-bg: #e8ebe8;
   --c-fg: #121513;
-  --c-muted: #555c57;
+  --c-muted: #4b524d;
   --c-line: rgb(18 21 19 / 0.14);
   --c-curtain: #121513;
   --c-panel: #dde1dd;
@@ -61,7 +61,7 @@
   --t-m: clamp(1.2rem, 1.05rem + 0.6vw, 1.6rem);
   --t-body: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
   --t-s: 0.875rem;
-  --t-xs: 0.78rem;
+  --t-xs: 0.8125rem;
 
   --u: clamp(0.5rem, 0.35rem + 0.6vw, 1rem);
   --gutter: clamp(1rem, 0.6rem + 1.6vw, 2.5rem);

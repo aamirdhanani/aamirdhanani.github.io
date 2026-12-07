@@ -44,15 +44,18 @@ const alts: Record<string, string> = {
 
 <style>
   .hobs { list-style: none; padding: 0; border-top: 2px solid var(--c-fg); }
-  .hob { display: grid; grid-template-columns: 3.5rem minmax(0, 4fr) minmax(0, 5fr) auto; column-gap: var(--gutter); align-items: start; padding-block: calc(var(--u) * 2.4); border-bottom: 1px solid var(--c-line); }
+  .hob { display: grid; grid-template-columns: 3.5rem minmax(0, 4fr) minmax(0, 5fr) 22rem; column-gap: var(--gutter); align-items: start; padding-block: calc(var(--u) * 2.4); border-bottom: 1px solid var(--c-line); }
   .hob__n { color: var(--c-muted); padding-top: 0.5rem; }
   .hob__x { max-width: 50ch; padding-top: 0.25rem; }
-  .hob__m { grid-column: 4; width: 11rem; }
-  .hob--wide .hob__m { width: 22rem; }
+  .hob__m { grid-column: 4; width: 11rem; justify-self: end; }
+  .hob--wide .hob__m { width: 100%; }
   .also__h { margin-top: calc(var(--u) * 8); padding-bottom: 0.8rem; border-bottom: 2px solid var(--c-fg); }
   .also { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--u) * 3) var(--gutter); margin-top: calc(var(--u) * 2.5); }
   .also li { display: grid; gap: 0.35rem; align-content: start; }
   .also p { font-size: var(--t-s); max-width: 40ch; }
+  @media (max-width: 1100px) {
+    .hob { grid-template-columns: 3.5rem minmax(0, 4fr) minmax(0, 5fr) 16rem; }
+  }
   @media (max-width: 860px) {
     .hob { grid-template-columns: 2.5rem minmax(0, 1fr) 6.5rem; row-gap: 0.6rem; }
     .hob__x { grid-column: 2 / span 2; grid-row: 2; }

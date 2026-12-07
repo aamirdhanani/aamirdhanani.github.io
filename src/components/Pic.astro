@@ -5,12 +5,14 @@ interface Props {
   k: string;
   alt: string;
   sizes?: string;
+  /** Above the fold but not the LCP image: load now, normal priority. */
+  eager?: boolean;
   priority?: boolean;
   ratio?: string;        // e.g. "4/5" to crop; default is the photo's own ratio
   frame?: boolean;       // hover: the frame tightens
   class?: string;
 }
-const { k, alt, sizes = '(max-width: 860px) 100vw, 50vw', priority = false, ratio, frame = false, class: cls = '' } = Astro.props;
+const { k, alt, sizes = '(max-width: 860px) 100vw, 50vw', priority = false, ratio, frame = false, eager = false, class: cls = '' } = Astro.props;
 const i = img(k);
 const style = `--ph:${i.color};aspect-ratio:${ratio ?? `${i.w}/${i.h}`}`;
 ---
@@ -22,7 +24,7 @@ const style = `--ph:${i.color};aspect-ratio:${ratio ?? `${i.w}/${i.h}`}`;
     width={i.w}
     height={i.h}
     alt={alt}
-    loading={priority ? 'eager' : 'lazy'}
+    loading={priority || eager ? 'eager' : 'lazy'}
     decoding="async"
     fetchpriority={priority ? 'high' : 'auto'}
   />

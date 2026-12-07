@@ -12,7 +12,7 @@ import { ease, prefersReducedMotion } from './env';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
-const durations = { lines: 1.2, words: 1.1, chars: 0.9 } as const;
+const durations = { lines: 1.0, words: 0.95, chars: 0.8 } as const;
 const staggers = { lines: 0.08, words: 0.035, chars: 0.018 } as const;
 
 // autoSplit re-splits after font load / resize. A text that already revealed must stay revealed,
@@ -61,7 +61,7 @@ function blockTween(el: HTMLElement, paused: boolean) {
     ...to,
     y: 0,
     autoAlpha: 1,
-    duration: kind === 'fade' ? 1 : 1.3,
+    duration: kind === 'fade' ? 0.8 : 1.1,
     ease: ease.out,
     delay,
     paused,

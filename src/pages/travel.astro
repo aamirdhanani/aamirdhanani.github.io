@@ -14,9 +14,9 @@ const alts: Record<string, string> = {
 };
 ---
 <Base title="Travel" label="Travel"
-  description={`Where Aamir Dhanani has been: ${places.pins.length} places across North America, Europe and India, and a log of every trip since 2022.`}>
+  description={`Where Aamir Dhanani has been: ${new Set(places.pins.map((p) => p.name)).size} places across North America, Europe and India, and a log of every trip since 2022.`}>
   <PageHead title="On the road" intro="Road trips, Formula 1 weekends, ski days and visits to family. Each line on the map is one trip, joined in the order I drove it.">
-    <p slot="meta" class="mono">{places.pins.length} places<br />{trips.length} trips logged</p>
+    <p slot="meta" class="mono">{new Set(places.pins.map((p) => p.name)).size} places<br />{trips.length} trips logged</p>
   </PageHead>
   <TripMap />
   <section class="wrap section">

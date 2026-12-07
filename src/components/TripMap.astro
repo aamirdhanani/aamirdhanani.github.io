@@ -3,8 +3,8 @@
 // Base map: Natural Earth 1:50m land, country borders and lakes (public domain, via world-atlas and
 // src/data/geo/lakes-50m.json). Three Mercator panels: Europe gets the big one because it holds most pins.
 // Pins come from places.json. Pins that share a dated trip note ("Jun 2026 — ...") are joined in
-// logged order; a line breaks when two stops are over 900 km apart, so separate trips in the same
-// month never join. Labels are placed automatically: as many names as fit without overlapping,
+// logged order (a pin may repeat, e.g. home at the start and end of a road trip); a line breaks when two
+// stops are over 1,300 km apart, so separate trips in the same month (Mexico City, Muskoka) never join. Labels are placed automatically: as many names as fit without overlapping,
 // with separate placements for desktop and phone sizes.
 import { geoMercator, geoPath, geoGraticule, geoArea } from 'd3-geo';
 import { feature, mesh } from 'topojson-client';
@@ -14,7 +14,8 @@ import places from '../data/places.json';
 import { clean } from '../lib/media';
 
 type Pin = (typeof places.pins)[number];
-const pins = places.pins;
+// Unique places for dots and counts; the full list (with repeats) drives the trip lines.
+const pins = places.pins.filter((p, i, all) => all.findIndex((q) => q.name === p.name) === i);
 
 /* ---------- Trips ---------- */
 const km = (a: Pin, b: Pin) => {
@@ -23,12 +24,12 @@ const km = (a: Pin, b: Pin) => {
   return 12742 * Math.asin(Math.sqrt(h));
 };
 const groups = new Map<string, Pin[]>();
-for (const p of pins) {
+for (const p of places.pins) {
   const key = p.note.includes('—') ? p.note.split('—')[0].trim() : `solo:${p.name}`;
   groups.set(key, [...(groups.get(key) ?? []), p]);
 }
 const legs: [Pin, Pin][] = [];
-for (const g of groups.values()) for (let i = 1; i < g.length; i++) if (km(g[i - 1], g[i]) < 900) legs.push([g[i - 1], g[i]]);
+for (const g of groups.values()) for (let i = 1; i < g.length; i++) if (km(g[i - 1], g[i]) < 1300) legs.push([g[i - 1], g[i]]);
 
 /* ---------- Base map ---------- */
 const w = world as any;
@@ -54,7 +55,7 @@ const short = (n: string) => {
 // Names placed first, so the best-known places win when space is tight.
 const priority = ['New York City', 'Montreal', 'Mexico City', 'Las Vegas', 'Halifax', 'Boston', 'Nashville', 'Cancun', 'Houston', 'Mount Washington',
   'Amsterdam', 'Brussels', 'Monaco', 'Milan', 'Zurich', 'Rome', 'Naples', 'Munich', 'Stuttgart', 'Nürburg', 'Zandvoort', 'Innsbruck', 'Turin', 'Genoa',
-  'Verona', 'St. Moritz', 'Luxembourg City', 'Nice', 'Davos', 'Düsseldorf', 'Mumbai', 'Kolkata', 'Ahmedabad'];
+  'Verona', 'St. Moritz', 'Luxembourg City', 'Nice', 'Davos', 'Düsseldorf', 'Mumbai', 'Kolkata', 'Ahmedabad', 'Niagara Falls', 'Alabama', 'Ohio'];
 const rank = (p: Pin) => { const i = priority.indexOf(short(p.name)); return i < 0 ? 999 : i; };
 
 type Panel = { name: string; lng: [number, number]; lat: [number, number]; width: number; area: string; minLake?: number };

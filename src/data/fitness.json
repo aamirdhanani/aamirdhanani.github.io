@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16T08:11:31.164Z",
+  "lastUpdated": "2026-12-16T20:28:22.625Z",
   "source": "garmin",
   "athlete": {
     "firstname": "Aamir",
@@ -7,6 +7,17 @@
     "profile": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/cfdeaef6-6b2a-414c-ab0f-c9960a37db20-prof.png"
   },
   "recentActivities": [
+    {
+      "id": 25415090371,
+      "name": "Treadmill Running",
+      "type": "Run",
+      "distance": "3.30",
+      "movingTime": 2623.8169860839844,
+      "pace": "13:15 /km",
+      "startDate": "2026-12-16T09:39:27",
+      "total_elevation_gain": 0,
+      "route": null
+    },
     {
       "id": 25407015418,
       "name": "Stair Stepper",
@@ -61,20 +72,19 @@
       "startDate": "2026-12-14T15:59:18",
       "total_elevation_gain": 0,
       "route": null
-    },
-    {
-      "id": 25157161741,
-      "name": "Strength",
-      "type": "WeightTraining",
-      "distance": "0.00",
-      "movingTime": 4562.7509765625,
-      "pace": "",
-      "startDate": "2026-11-21T17:04:40",
-      "total_elevation_gain": 0,
-      "route": null
     }
   ],
   "weeklyVolume": {
+    "Run": {
+      "distance": 8191,
+      "time": 6060.816986083984,
+      "count": 3,
+      "distanceKm": "8.19",
+      "formattedTime": "1h 41m",
+      "percentage": "53",
+      "isCardio": true,
+      "avgPace": "12:19 /km"
+    },
     "Stair Climbing": {
       "distance": 0,
       "time": 309.0780029296875,
@@ -91,23 +101,13 @@
       "count": 2,
       "distanceKm": "0.00",
       "formattedTime": "1h 25m",
-      "percentage": "58",
+      "percentage": "45",
       "isCardio": false,
       "avgPace": ""
-    },
-    "Run": {
-      "distance": 4893.60009765625,
-      "time": 3437,
-      "count": 2,
-      "distanceKm": "4.89",
-      "formattedTime": "0h 57m",
-      "percentage": "39",
-      "isCardio": true,
-      "avgPace": "11:42 /km"
     }
   },
-  "weeklyTotalDistance": "4.89",
-  "weeklyCount": 5,
+  "weeklyTotalDistance": "8.19",
+  "weeklyCount": 6,
   "heatmap": [
     {
       "date": "2025-12-17",
@@ -1931,15 +1931,15 @@
     },
     {
       "date": "2026-12-16",
-      "count": 0,
-      "intensity": 0
+      "count": 1,
+      "intensity": 1
     }
   ],
   "ytdStats": {
     "run": {
-      "count": 78,
-      "distance": "640",
-      "time": 81
+      "count": 79,
+      "distance": "643",
+      "time": 82
     },
     "ride": {
       "count": 0,
@@ -1954,8 +1954,8 @@
   },
   "allTimeStats": {
     "run": {
-      "count": 517,
-      "distance": "4392",
+      "count": 518,
+      "distance": "4395",
       "time": 491
     },
     "ride": {

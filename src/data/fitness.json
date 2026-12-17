@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-17T11:58:35.201Z",
+  "lastUpdated": "2026-12-17T17:35:33.390Z",
   "source": "garmin",
   "athlete": {
     "firstname": "Aamir",
@@ -7,6 +7,17 @@
     "profile": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/cfdeaef6-6b2a-414c-ab0f-c9960a37db20-prof.png"
   },
   "recentActivities": [
+    {
+      "id": 25425814252,
+      "name": "Strength",
+      "type": "WeightTraining",
+      "distance": "0.00",
+      "movingTime": 3294.326904296875,
+      "pace": "",
+      "startDate": "2026-12-17T09:14:11",
+      "total_elevation_gain": 0,
+      "route": null
+    },
     {
       "id": 25415090371,
       "name": "Treadmill Running",
@@ -61,27 +72,26 @@
       "startDate": "2026-12-14T16:45:51",
       "total_elevation_gain": 0,
       "route": null
-    },
-    {
-      "id": 25397035806,
-      "name": "Strength",
-      "type": "WeightTraining",
-      "distance": "0.00",
-      "movingTime": 2672.722900390625,
-      "pace": "",
-      "startDate": "2026-12-14T15:59:18",
-      "total_elevation_gain": 0,
-      "route": null
     }
   ],
   "weeklyVolume": {
+    "WeightTraining": {
+      "distance": 0,
+      "time": 8451.77783203125,
+      "count": 3,
+      "distanceKm": "0.00",
+      "formattedTime": "2h 20m",
+      "percentage": "57",
+      "isCardio": false,
+      "avgPace": ""
+    },
     "Run": {
       "distance": 8191,
       "time": 6060.816986083984,
       "count": 3,
       "distanceKm": "8.19",
       "formattedTime": "1h 41m",
-      "percentage": "53",
+      "percentage": "41",
       "isCardio": true,
       "avgPace": "12:19 /km"
     },
@@ -91,23 +101,13 @@
       "count": 1,
       "distanceKm": "0.00",
       "formattedTime": "0h 5m",
-      "percentage": "3",
-      "isCardio": false,
-      "avgPace": ""
-    },
-    "WeightTraining": {
-      "distance": 0,
-      "time": 5157.450927734375,
-      "count": 2,
-      "distanceKm": "0.00",
-      "formattedTime": "1h 25m",
-      "percentage": "45",
+      "percentage": "2",
       "isCardio": false,
       "avgPace": ""
     }
   },
   "weeklyTotalDistance": "8.19",
-  "weeklyCount": 6,
+  "weeklyCount": 7,
   "heatmap": [
     {
       "date": "2025-12-18",
@@ -1931,8 +1931,8 @@
     },
     {
       "date": "2026-12-17",
-      "count": 0,
-      "intensity": 0
+      "count": 1,
+      "intensity": 1
     }
   ],
   "ytdStats": {

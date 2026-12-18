@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-18T11:40:47.116Z",
+  "lastUpdated": "2026-12-18T16:58:42.789Z",
   "source": "garmin",
   "athlete": {
     "firstname": "Aamir",
@@ -7,6 +7,17 @@
     "profile": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/cfdeaef6-6b2a-414c-ab0f-c9960a37db20-prof.png"
   },
   "recentActivities": [
+    {
+      "id": 25435072060,
+      "name": "Strength",
+      "type": "WeightTraining",
+      "distance": "0.00",
+      "movingTime": 2319.3798828125,
+      "pace": "",
+      "startDate": "2026-12-18T10:00:58",
+      "total_elevation_gain": 0,
+      "route": null
+    },
     {
       "id": 25427384320,
       "name": "Treadmill Running",
@@ -61,39 +72,28 @@
       "startDate": "2026-12-15T13:48:28",
       "total_elevation_gain": 0,
       "route": null
-    },
-    {
-      "id": 25403976317,
-      "name": "Treadmill Running",
-      "type": "Run",
-      "distance": "3.11",
-      "movingTime": 2550,
-      "pace": "13:41 /km",
-      "startDate": "2026-12-15T09:17:41",
-      "total_elevation_gain": 0,
-      "route": null
     }
   ],
   "weeklyVolume": {
+    "WeightTraining": {
+      "distance": 0,
+      "time": 10771.15771484375,
+      "count": 4,
+      "distanceKm": "0.00",
+      "formattedTime": "2h 59m",
+      "percentage": "54",
+      "isCardio": false,
+      "avgPace": ""
+    },
     "Run": {
       "distance": 11460.929931640625,
       "time": 8749.707000732422,
       "count": 4,
       "distanceKm": "11.46",
       "formattedTime": "2h 25m",
-      "percentage": "50",
+      "percentage": "44",
       "isCardio": true,
       "avgPace": "12:43 /km"
-    },
-    "WeightTraining": {
-      "distance": 0,
-      "time": 8451.77783203125,
-      "count": 3,
-      "distanceKm": "0.00",
-      "formattedTime": "2h 20m",
-      "percentage": "48",
-      "isCardio": false,
-      "avgPace": ""
     },
     "Stair Climbing": {
       "distance": 0,
@@ -107,7 +107,7 @@
     }
   },
   "weeklyTotalDistance": "11.46",
-  "weeklyCount": 8,
+  "weeklyCount": 9,
   "heatmap": [
     {
       "date": "2025-12-19",
@@ -1931,8 +1931,8 @@
     },
     {
       "date": "2026-12-18",
-      "count": 0,
-      "intensity": 0
+      "count": 1,
+      "intensity": 1
     }
   ],
   "ytdStats": {

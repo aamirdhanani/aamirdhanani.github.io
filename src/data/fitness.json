@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-24T12:52:23.661Z",
+  "lastUpdated": "2026-12-24T22:15:41.745Z",
   "source": "garmin",
   "athlete": {
     "firstname": "Aamir",
@@ -81,23 +81,13 @@
       "count": 1,
       "distanceKm": "0.00",
       "formattedTime": "0h 38m",
-      "percentage": "46",
+      "percentage": "100",
       "isCardio": false,
       "avgPace": ""
-    },
-    "Run": {
-      "distance": 3269.929931640625,
-      "time": 2688.8900146484375,
-      "count": 1,
-      "distanceKm": "3.27",
-      "formattedTime": "0h 44m",
-      "percentage": "54",
-      "isCardio": true,
-      "avgPace": "13:42 /km"
     }
   },
-  "weeklyTotalDistance": "3.27",
-  "weeklyCount": 2,
+  "weeklyTotalDistance": "0.00",
+  "weeklyCount": 1,
   "heatmap": [
     {
       "date": "2025-12-25",

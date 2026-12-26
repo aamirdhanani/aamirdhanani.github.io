@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-25T22:14:27.819Z",
+  "lastUpdated": "2026-12-26T03:31:53.784Z",
   "source": "garmin",
   "athlete": {
     "firstname": "Aamir",
@@ -7,6 +7,17 @@
     "profile": "https://s3.amazonaws.com/garmin-connect-prod/profile_images/cfdeaef6-6b2a-414c-ab0f-c9960a37db20-prof.png"
   },
   "recentActivities": [
+    {
+      "id": 25506212603,
+      "name": "Strength",
+      "type": "WeightTraining",
+      "distance": "0.00",
+      "movingTime": 4261.14892578125,
+      "pace": "",
+      "startDate": "2026-12-25T20:19:11",
+      "total_elevation_gain": 0,
+      "route": null
+    },
     {
       "id": 25435072060,
       "name": "Strength",
@@ -61,28 +72,23 @@
       "startDate": "2026-12-15T14:31:59",
       "total_elevation_gain": 0,
       "route": null
-    },
-    {
-      "id": 25407014992,
-      "name": "Strength",
-      "type": "WeightTraining",
-      "distance": "0.00",
-      "movingTime": 2484.72802734375,
-      "pace": "",
-      "startDate": "2026-12-15T13:48:28",
-      "total_elevation_gain": 0,
-      "route": null
     }
   ],
-  "weeklyVolume": {},
+  "weeklyVolume": {
+    "WeightTraining": {
+      "distance": 0,
+      "time": 4261.14892578125,
+      "count": 1,
+      "distanceKm": "0.00",
+      "formattedTime": "1h 11m",
+      "percentage": "100",
+      "isCardio": false,
+      "avgPace": ""
+    }
+  },
   "weeklyTotalDistance": "0.00",
-  "weeklyCount": 0,
+  "weeklyCount": 1,
   "heatmap": [
-    {
-      "date": "2025-12-26",
-      "count": 0,
-      "intensity": 0
-    },
     {
       "date": "2025-12-27",
       "count": 0,
@@ -1900,6 +1906,11 @@
     },
     {
       "date": "2026-12-25",
+      "count": 1,
+      "intensity": 1
+    },
+    {
+      "date": "2026-12-26",
       "count": 0,
       "intensity": 0
     }

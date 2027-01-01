@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2027-01-01T14:01:12.847Z",
+  "lastUpdated": "2027-01-01T22:57:27.305Z",
   "source": "garmin",
   "athlete": {
     "firstname": "Aamir",
@@ -77,17 +77,17 @@
   "weeklyVolume": {
     "WeightTraining": {
       "distance": 0,
-      "time": 8434.00390625,
-      "count": 2,
+      "time": 4172.85498046875,
+      "count": 1,
       "distanceKm": "0.00",
-      "formattedTime": "2h 20m",
+      "formattedTime": "1h 9m",
       "percentage": "100",
       "isCardio": false,
       "avgPace": ""
     }
   },
   "weeklyTotalDistance": "0.00",
-  "weeklyCount": 2,
+  "weeklyCount": 1,
   "heatmap": [
     {
       "date": "2026-01-02",
